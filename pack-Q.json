@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "Q",
-  "version": 6,
+  "version": 7,
   "levels": [
     {
       "id": 1601,
@@ -432,7 +432,8 @@
       "reset": {
         "epoch": 1,
         "action": "reset_rewards"
-      }
+      },
+      "cipherGate": false
     },
     {
       "id": 1609,
@@ -459,15 +460,9 @@
         "NE": 1
       },
       "cipherConfig": {
-        "pinLength": 1,
-        "allowDuplicates": [3, 50, 45, 5],
-        "autoDisableDeadNodes": [0, 0, 0, 0],
-        "autoLockMatches": [0, 0, 0, 0],
-        "scrambleKeypad": [3, 50, 45, 5],
-        "hiddenHistory": [0, 0, 0, 0],
-        "obfuscateFeedback": [0, 0, 0, 0]
+        "pinLength": 0
       },
-      "cipherDialogues": ["This node is more resilient. The keypad is scrambling after every attempt.", "And they've enabled duplicate codes. '8-8-2-1' is now a possibility.", "Stay focused. We can't afford to lose the connection now."],
+      "cipherDialogues": ["A Security Gateway. Every attempt burns one Proxy.", "Green: right number, right place. Yellow: right number, wrong place.", "Gray: not in the code. That key goes dark."],
       "dialogues": ["New tool: the U-Turn pad. It sends the packet straight back."],
       "reset": {
         "epoch": 1,
@@ -507,7 +502,8 @@
       "reset": {
         "epoch": 1,
         "action": "reset_rewards"
-      }
+      },
+      "cipherGate": false
     }
   ]
 }
