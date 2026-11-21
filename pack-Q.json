@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "Q",
-  "version": 5,
+  "version": 6,
   "levels": [
     {
       "id": 1601,
@@ -32,7 +32,7 @@
       },
       "packetDelays": [0],
       "lockThrottle": true,
-      "dialogues": ["System breach successful. I've established a low-level uplink.", "Target is the green node. We need to route the payload there."],
+      "dialogues": ["Uplink established. Low-level access only.", "Route the packet to the green node."],
       "tutorial": {
         "skipGraceMs": 2500,
         "steps": [
@@ -139,7 +139,86 @@
         ]
       },
       "moments": {
-        "victory": ["You were made for this.", "Let's proceed to the next node."]
+        "victory": ["You were made for this."]
+      }
+    },
+    {
+      "id": 1602,
+      "title": "TARGET: GATEWAY // OVERCLOCK",
+      "speed": 80,
+      "cipherGate": false,
+      "baseRewards": {
+        "xp": 150,
+        "dc": 75,
+        "qc": 0
+      },
+      "timeLimit": 40,
+      "boardWidth": 4,
+      "boardHeight": 4,
+      "initiateCountdown": 0,
+      "planningPhaseTimer": 0,
+      "map": [
+        ["E", "0", "0", "ICE_BASIC"],
+        ["0", "0", "0", "ICE_BASIC"],
+        ["0", "0", "0", "ICE_BASIC"],
+        ["SR", "0", "0", "ICE_BASIC"]
+      ],
+      "inventory": {
+        "NW": 1,
+        "SW": 1
+      },
+      "packetDelays": [100],
+      "dialogues": ["They've spotted our signature."],
+      "hardPause": {
+        "triggerX": 1,
+        "triggerY": 3,
+        "text": "WAIT! The packet auto-launched, and it's moving too fast.",
+        "then": "tutorial"
+      },
+      "tutorial": {
+        "steps": [
+          {
+            "type": "slider",
+            "targetValue": -1,
+            "text": "Hold the gear DOWN.",
+            "before": [
+              {
+                "say": "I froze the clock. It cost me almost everything."
+              },
+              {
+                "say": "Take my OVERCLOCK GEAR. Use it well."
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "tile": "NW",
+            "text": "Take the [ ╝ ]."
+          },
+          {
+            "type": "place",
+            "tile": "NW",
+            "targetX": 2,
+            "targetY": 3,
+            "text": "Put it here."
+          },
+          {
+            "type": "place",
+            "tile": "SW",
+            "targetX": 2,
+            "targetY": 0,
+            "text": "Next one's armed. Tap here."
+          },
+          {
+            "type": "slider",
+            "targetValue": 1,
+            "text": "Gear UP. Full speed."
+          }
+        ],
+        "successMessage": "Good. The gear is yours now. Keep it steady."
+      },
+      "moments": {
+        "victory": ["Close call, partner.", "Gear on the wrong side? Move it in SETTINGS."]
       }
     },
     {
@@ -170,14 +249,14 @@
         "NE": 1
       },
       "packetDelays": [2000, 2000, 0],
-      "dialogues": ["Incident report from the last node just came in. That packet didn't launch by accident.", "The node was set to auto-launch. It fired before you could even touch the board.", "Freezing time to stop it nearly burned us out. We can't let that happen again.", "Everything we needed to know was right there, in the integrity hub."],
+      "dialogues": ["That last packet didn't launch by accident. The node was rigged.", "From now on, read the integrity hub before every run."],
       "tutorial": {
         "steps": [
           {
             "type": "select_cell",
             "targetX": 4,
             "targetY": 4,
-            "text": "Tap the empty corner cell, bottom right. That marks where the next tile goes.",
+            "text": "Tap the empty corner.",
             "before": [
               {
                 "guide": {
@@ -189,10 +268,7 @@
                 }
               },
               {
-                "say": "Read the hub before every run. It tells you how many packets we're sending, and when each one goes."
-              },
-              {
-                "say": "Now, the route. That grey deflector in the corner is welded into the grid. We bring the rest."
+                "say": "The grey corner deflector is welded in. We bring the rest."
               }
             ]
           },
@@ -201,16 +277,16 @@
             "tile": "NW",
             "targetX": 4,
             "targetY": 4,
-            "text": "Now tap the [ ╝ ] in your inventory. It flies straight to the marked cell."
+            "text": "Now tap the [ ╝ ]."
           },
           {
             "type": "select_cell",
             "targetX": 2,
             "targetY": 0,
-            "text": "Mark the top cell of the middle column.",
+            "text": "Mark the top middle cell.",
             "before": [
               {
-                "say": "See the yellow cells? Energy caches."
+                "say": "Yellow cells are energy caches. Take every one."
               },
               {
                 "guide": {
@@ -220,12 +296,6 @@
                   "fallbackText": "Energy caches are a double-edged sword: route the payload through them to strengthen the uplink, leave them behind and the system punishes you.",
                   "pages": [1]
                 }
-              },
-              {
-                "say": "Energy is a double-edged sword. Run the payload through it and the uplink holds stronger. Leave it behind and the system punishes us."
-              },
-              {
-                "say": "So we take every cache on this node."
               }
             ]
           },
@@ -234,26 +304,26 @@
             "tile": "SW",
             "targetX": 2,
             "targetY": 0,
-            "text": "Send the [ ╗ ] there. It turns the payload down through the middle cache."
+            "text": "Send the [ ╗ ]."
           },
           {
             "type": "select_cell",
             "targetX": 2,
             "targetY": 4,
-            "text": "Now mark the bottom cell of the same column."
+            "text": "Mark the bottom middle cell."
           },
           {
             "type": "fill_cell",
             "tile": "NE",
             "targetX": 2,
             "targetY": 4,
-            "text": "Send the [ ╚ ]. It turns the payload right, through the last caches and up to the server."
+            "text": "Send the [ ╚ ]."
           }
         ],
         "successMessage": "Route locked. Watch the hub."
       },
       "moments": {
-        "victory": ["Clean. That's how you read a node.", "Someone set that auto-launch on purpose. Whoever it is, they knew we were coming."]
+        "victory": ["Clean. That's how you read a node.", "Whoever rigged that node knew we were coming."]
       }
     },
     {
@@ -289,122 +359,155 @@
     },
     {
       "id": 1605,
-      "title": "TARGET: RELAY // INCIDENT LOG",
+      "title": "TARGET: MAINFRAME // RECYCLE",
       "speed": 120,
       "cipherGate": false,
       "baseRewards": {
-        "xp": 175,
-        "dc": 85,
+        "xp": 200,
+        "dc": 100,
         "qc": 0
       },
       "timeLimit": 40,
       "boardWidth": 5,
       "boardHeight": 5,
+      "planningPhaseTimer": 5000,
       "initiateCountdown": 3000,
-      "planningPhaseTimer": 0,
+      "packetDelays": [0, 1500, 1500],
       "map": [
-        ["PSE", "0", "0", "0", "E"],
+        ["W", "0", "0", "0", "E"],
+        ["W", "0", "W", "W", "W"],
+        ["W", "0", "W", "W", "0"],
         ["0", "0", "0", "0", "0"],
-        ["B", "0", "B", "0", "B"],
-        ["0", "0", "0", "0", "0"],
-        ["SU", "0", "0", "B", "0"]
+        ["SU", "W", "W", "W", "W"]
       ],
       "inventory": {
-        "SW": 1,
-        "NW": 1,
-        "NE": 1
+        "SE": 1,
+        "NW": 1
       },
-      "packetDelays": [2000, 2000, 0],
-      "dialogues": ["Incident report from the last node just came in. That packet didn't launch by accident.", "The node was set to auto-launch. It fired before you could even touch the board.", "Freezing time to stop it nearly burned us out. We can't let that happen again.", "Everything we needed to know was right there, in the integrity hub."],
-      "tutorial": {
-        "steps": [
-          {
-            "type": "select_cell",
-            "targetX": 4,
-            "targetY": 4,
-            "text": "Tap the empty corner cell, bottom right. That marks where the next tile goes.",
-            "before": [
-              {
-                "guide": {
-                  "url": "https://mtxgames.lk/guides/hud/integrity_hub/page_1.html",
-                  "title": "FIELD MANUAL // INTEGRITY HUB",
-                  "subtitle": "SYSTEM DIRECTIVE // LAUNCH SCHEDULE",
-                  "fallbackText": "The integrity hub shows one box per packet. An empty box fills up and launches its packet on its own. A II box waits until you tap the start node.",
-                  "pages": [1, 2, 3]
-                }
-              },
-              {
-                "say": "Read the hub before every run. It tells you how many packets we're sending, and when each one goes."
-              },
-              {
-                "say": "Now, the route. That grey deflector in the corner is welded into the grid. We bring the rest."
-              }
-            ]
-          },
-          {
-            "type": "fill_cell",
-            "tile": "NW",
-            "targetX": 4,
-            "targetY": 4,
-            "text": "Now tap the [ ╝ ] in your inventory. It flies straight to the marked cell."
-          },
-          {
-            "type": "select_cell",
-            "targetX": 2,
-            "targetY": 0,
-            "text": "Mark the top cell of the middle column.",
-            "before": [
-              {
-                "say": "See the yellow cells? Energy caches."
-              },
-              {
-                "guide": {
-                  "url": "https://mtxgames.lk/guides/tiles/energy_block/page_1.html",
-                  "title": "FIELD MANUAL // ENERGY CACHE",
-                  "subtitle": "SYSTEM DIRECTIVE // DOUBLE-EDGED PROTOCOL",
-                  "fallbackText": "Energy caches are a double-edged sword: route the payload through them to strengthen the uplink, leave them behind and the system punishes you.",
-                  "pages": [1]
-                }
-              },
-              {
-                "say": "Energy is a double-edged sword. Run the payload through it and the uplink holds stronger. Leave it behind and the system punishes us."
-              },
-              {
-                "say": "So we take every cache on this node."
-              }
-            ]
-          },
-          {
-            "type": "fill_cell",
-            "tile": "SW",
-            "targetX": 2,
-            "targetY": 0,
-            "text": "Send the [ ╗ ] there. It turns the payload down through the middle cache."
-          },
-          {
-            "type": "select_cell",
-            "targetX": 2,
-            "targetY": 4,
-            "text": "Now mark the bottom cell of the same column."
-          },
-          {
-            "type": "fill_cell",
-            "tile": "NE",
-            "targetX": 2,
-            "targetY": 4,
-            "text": "Send the [ ╚ ]. It turns the payload right, through the last caches and up to the server."
-          }
-        ],
-        "successMessage": "Route locked. Watch the hub."
-      },
-      "moments": {
-        "victory": ["Clean. That's how you read a node.", "Someone set that auto-launch on purpose. Whoever it is, they knew we were coming."]
-      },
+      "dialogues": ["Only two deflectors this time.", "Once a packet passes one, double-tap it back and reuse it."],
       "reset": {
-        "epoch": 1,
+        "epoch": 2,
         "action": "reset_rewards"
       },
       "boardVersion": 2
+    },
+    {
+      "id": 1608,
+      "title": "TARGET: DATA VAULT // DEEP DIVE",
+      "speed": 120,
+      "baseRewards": {
+        "xp": 250,
+        "dc": 125,
+        "qc": 0
+      },
+      "timeLimit": 40,
+      "boardWidth": 4,
+      "boardHeight": 4,
+      "planningPhaseTimer": 10000,
+      "initiateCountdown": 3000,
+      "packetDelays": [0, 2000, 2000, 2000],
+      "map": [
+        ["0", "0", "0", "E"],
+        ["0", "W", "W", "W"],
+        ["0", "0", "0", "0"],
+        ["SR", "0", "W", "W"]
+      ],
+      "inventory": {
+        "NW": 1,
+        "SW": 1,
+        "NE": 1,
+        "SE": 1
+      },
+      "cipherConfig": {
+        "pinLength": 0,
+        "allowDuplicates": [0, 0, 0, 0],
+        "autoDisableDeadNodes": [1, 0, 0, 100],
+        "autoLockMatches": [0, 0, 0, 0],
+        "scrambleKeypad": [0, 0, 0, 0],
+        "hiddenHistory": [0, 0, 0, 0],
+        "obfuscateFeedback": [0, 0, 0, 0]
+      },
+      "cipherDialogues": ["Wait. The Data Vault is protected by a Security Gateway.", "I've tapped into their proxy network, but every attempt burns one of our Proxies.", "Green: Correct number, correct position.", "Yellow: Correct number, wrong position.", "Red/Dark Gray: Dead signal. This number is not in the sequence.", "Crack the code to bypass the lock. Don't waste our connection."],
+      "dialogues": [],
+      "reset": {
+        "epoch": 1,
+        "action": "reset_rewards"
+      }
+    },
+    {
+      "id": 1609,
+      "title": "TARGET: AUX NODE // U-TURN TEST",
+      "speed": 120,
+      "baseRewards": {
+        "xp": 300,
+        "dc": 150,
+        "qc": 0
+      },
+      "timeLimit": 40,
+      "boardWidth": 4,
+      "boardHeight": 3,
+      "planningPhaseTimer": 5000,
+      "initiateCountdown": 3000,
+      "packetDelays": [0, 1500, 1500],
+      "map": [
+        ["0", "0", "0", "E"],
+        ["0", "0", "0", "0"],
+        ["SR", "0", "0", "UT"]
+      ],
+      "inventory": {
+        "SE": 1,
+        "NE": 1
+      },
+      "cipherConfig": {
+        "pinLength": 1,
+        "allowDuplicates": [3, 50, 45, 5],
+        "autoDisableDeadNodes": [0, 0, 0, 0],
+        "autoLockMatches": [0, 0, 0, 0],
+        "scrambleKeypad": [3, 50, 45, 5],
+        "hiddenHistory": [0, 0, 0, 0],
+        "obfuscateFeedback": [0, 0, 0, 0]
+      },
+      "cipherDialogues": ["This node is more resilient. The keypad is scrambling after every attempt.", "And they've enabled duplicate codes. '8-8-2-1' is now a possibility.", "Stay focused. We can't afford to lose the connection now."],
+      "dialogues": ["New tool: the U-Turn pad. It sends the packet straight back."],
+      "reset": {
+        "epoch": 1,
+        "action": "reset_rewards"
+      }
+    },
+    {
+      "id": 1610,
+      "title": "TARGET: CORE SERVER // THE GAUNTLET",
+      "speed": 120,
+      "baseRewards": {
+        "xp": 400,
+        "dc": 200,
+        "qc": 0
+      },
+      "timeLimit": 40,
+      "boardWidth": 6,
+      "boardHeight": 6,
+      "planningPhaseTimer": 15000,
+      "initiateCountdown": 5000,
+      "packetDelays": [1000, 1000, 1000, 1000, 1000],
+      "map": [
+        ["W", "W", "W", "W", "W", "W"],
+        ["W", "0", "0", "0", "0", "E"],
+        ["W", "0", "W", "W", "W", "W"],
+        ["W", "0", "0", "0", "0", "W"],
+        ["W", "W", "W", "W", "0", "W"],
+        ["SR", "0", "0", "0", "0", "W"]
+      ],
+      "inventory": {
+        "NW": 2,
+        "SE": 2,
+        "NE": 1,
+        "SW": 1
+      },
+      "dialogues": [],
+      "reset": {
+        "epoch": 1,
+        "action": "reset_rewards"
+      }
     }
   ]
 }
