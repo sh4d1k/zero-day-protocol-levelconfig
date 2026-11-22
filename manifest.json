@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "publishedAt": "2026-11-22T07:45:15.201Z",
+  "publishedAt": "2026-11-22T19:20:30.721Z",
   "packs": {
     "A": {
       "version": 7,
@@ -21,9 +21,9 @@
       "minBuildCode": 14
     },
     "Q": {
-      "version": 8,
-      "file": "pack-Q.v8.json",
-      "sha256": "178fac81c6a828525155946168ea77dbce7390e2b0f0659318e9dc331958ad3d",
+      "version": 9,
+      "file": "pack-Q.v9.json",
+      "sha256": "95234b944bef91c2e552e534c40e92873b553400b77b0bb6a126b5ffef9e78e1",
       "minBuildCode": 14
     }
   },
