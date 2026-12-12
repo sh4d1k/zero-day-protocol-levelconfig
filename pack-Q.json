@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "Q",
-  "version": 11,
+  "version": 12,
   "levels": [
     {
       "id": 1601,
@@ -388,7 +388,7 @@
       },
       "dialogues": ["Only two deflectors this time.", "Once a packet passes one, double-tap it back and reuse it."],
       "reset": {
-        "epoch": 2,
+        "epoch": 3,
         "action": "reset_rewards"
       },
       "boardVersion": 2
@@ -472,7 +472,8 @@
       },
       "hud": {
         "hide": ["hub"]
-      }
+      },
+      "boardVersion": 2
     },
     {
       "id": 1609,

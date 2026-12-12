@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "Q",
-  "version": 9,
+  "version": 12,
   "levels": [
     {
       "id": 1601,
@@ -86,7 +86,8 @@
             "tile": "NW",
             "targetX": 2,
             "targetY": 4,
-            "text": "Now tap the [ ╝ ]."
+            "text": "Now tap the [ ╝ ].",
+            "ghost": "tap"
           },
           {
             "type": "select_cell",
@@ -99,7 +100,8 @@
             "tile": "NE",
             "targetX": 4,
             "targetY": 4,
-            "text": "Send the [ ╚ ]."
+            "text": "Send the [ ╚ ].",
+            "ghost": "tap"
           },
           {
             "type": "swap",
@@ -140,6 +142,9 @@
       },
       "moments": {
         "victory": ["You were made for this."]
+      },
+      "hud": {
+        "hide": ["gear", "hub"]
       }
     },
     {
@@ -187,6 +192,9 @@
               },
               {
                 "say": "Take my OVERCLOCK GEAR. Use it well."
+              },
+              {
+                "install": "gear"
               }
             ]
           },
@@ -219,6 +227,9 @@
       },
       "moments": {
         "victory": ["Close call, partner.", "Gear on the wrong side? Move it in SETTINGS."]
+      },
+      "hud": {
+        "hide": ["gear", "hub"]
       }
     },
     {
@@ -377,7 +388,7 @@
       },
       "dialogues": ["Only two deflectors this time.", "Once a packet passes one, double-tap it back and reuse it."],
       "reset": {
-        "epoch": 2,
+        "epoch": 3,
         "action": "reset_rewards"
       },
       "boardVersion": 2
@@ -394,7 +405,7 @@
       "timeLimit": 40,
       "boardWidth": 4,
       "boardHeight": 4,
-      "planningPhaseTimer": 10000,
+      "planningPhaseTimer": 5000,
       "initiateCountdown": 3000,
       "packetDelays": [2000, 2000, 0],
       "map": [
@@ -426,7 +437,12 @@
       },
       "cipherGate": false,
       "moments": {
-        "victory": ["Whoever rigged that node knew we were coming."]
+        "victory": ["Whoever rigged that node knew we were coming."],
+        "manualIdle": {
+          "afterMs": 4000,
+          "say": "Tap to release the locked packet.",
+          "ghost": true
+        }
       },
       "tutorial": {
         "steps": [
@@ -435,6 +451,9 @@
             "tile": "NW",
             "text": "Pick up the [ ╝ ].",
             "before": [
+              {
+                "install": "hub"
+              },
               {
                 "guide": {
                   "url": "https://mtxgames.lk/guides/hud/integrity_hub/page_1.html",
@@ -450,7 +469,11 @@
             ]
           }
         ]
-      }
+      },
+      "hud": {
+        "hide": ["hub"]
+      },
+      "boardVersion": 2
     },
     {
       "id": 1609,
