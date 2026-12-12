@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "Q",
-  "version": 13,
+  "version": 14,
   "levels": [
     {
       "id": 1601,
@@ -388,8 +388,8 @@
       },
       "dialogues": ["Only two deflectors this time.", "Once a packet passes one, double-tap it back and reuse it."],
       "reset": {
-        "epoch": 4,
-        "action": "purge_record"
+        "epoch": 5,
+        "action": "reset_rewards"
       },
       "boardVersion": 2
     },
