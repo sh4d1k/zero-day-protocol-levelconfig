@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "Q",
-  "version": 15,
+  "version": 16,
   "levels": [
     {
       "id": 1601,
@@ -500,7 +500,8 @@
         "NE": 1
       },
       "cipherConfig": {
-        "pinLength": 0
+        "pinLength": 0,
+        "tutorial": "first_guess"
       },
       "cipherDialogues": ["A Security Gateway. Every attempt burns one Proxy.", "Green: right number, right place. Yellow: right number, wrong place.", "Gray: not in the code. That key goes dark."],
       "dialogues": ["New tool: the U-Turn pad. It sends the packet straight back."],
