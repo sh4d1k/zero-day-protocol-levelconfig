@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "Q",
-  "version": 16,
+  "version": 17,
   "levels": [
     {
       "id": 1601,
@@ -256,39 +256,21 @@
       ],
       "inventory": {
         "SW": 1,
-        "NW": 1,
-        "NE": 1
+        "NE": 1,
+        "NW": 1
       },
-      "packetDelays": [2000, 2000, 0],
+      "packetDelays": [0, 0],
       "dialogues": [],
       "tutorial": {
+        "nonBlocking": true,
         "steps": [
           {
-            "type": "select_cell",
-            "targetX": 4,
-            "targetY": 4,
-            "text": "Tap the empty corner.",
+            "type": "select",
+            "tile": "SW",
+            "ghost": "tap",
             "before": [
               {
-                "say": "The grey corner deflector is welded in. We bring the rest."
-              }
-            ]
-          },
-          {
-            "type": "fill_cell",
-            "tile": "NW",
-            "targetX": 4,
-            "targetY": 4,
-            "text": "Now tap the [ ╝ ]."
-          },
-          {
-            "type": "select_cell",
-            "targetX": 2,
-            "targetY": 0,
-            "text": "Mark the top middle cell.",
-            "before": [
-              {
-                "say": "Yellow cells are energy caches. Take every one."
+                "say": "Yellow cells are energy caches. Collect all 4."
               },
               {
                 "guide": {
@@ -302,30 +284,54 @@
             ]
           },
           {
-            "type": "fill_cell",
+            "type": "place",
             "tile": "SW",
             "targetX": 2,
             "targetY": 0,
-            "text": "Send the [ ╗ ]."
+            "ghost": "tap"
           },
           {
-            "type": "select_cell",
-            "targetX": 2,
-            "targetY": 4,
-            "text": "Mark the bottom middle cell."
-          },
-          {
-            "type": "fill_cell",
+            "type": "place",
             "tile": "NE",
             "targetX": 2,
             "targetY": 4,
-            "text": "Send the [ ╚ ]."
+            "ghost": "tap"
+          },
+          {
+            "type": "place",
+            "tile": "NW",
+            "targetX": 4,
+            "targetY": 4,
+            "ghost": "tap"
+          },
+          {
+            "type": "tap_node",
+            "targetX": 0,
+            "targetY": 4
+          },
+          {
+            "type": "recall",
+            "targetX": 2,
+            "targetY": 0,
+            "waitCell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "type": "tap_node",
+            "targetX": 0,
+            "targetY": 4
           }
-        ],
-        "successMessage": "Route locked. Watch the hub."
+        ]
       },
       "moments": {
-        "victory": ["Clean. That's how you read a node."]
+        "victoryByStars": {
+          "0": ["Not enough Energy. Collect all 4 for Root access."],
+          "1": ["Not enough Energy. Collect all 4 for Root access."],
+          "2": ["Not enough Energy. Collect all 4 for Root access."],
+          "3": ["Clean."]
+        }
       }
     },
     {
