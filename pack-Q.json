@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "Q",
-  "version": 18,
+  "version": 19,
   "levels": [
     {
       "id": 1601,
@@ -392,7 +392,13 @@
         "SE": 1,
         "NW": 1
       },
-      "dialogues": ["Only two deflectors this time.", "Once a packet passes one, double-tap it back and reuse it."],
+      "dialogues": ["Two deflectors. Three corners.", "Placed tiles can be moved mid-run."],
+      "moments": {
+        "retryHint": {
+          "target": "gear",
+          "afterPlaced": 2
+        }
+      },
       "reset": {
         "epoch": 5,
         "action": "reset_rewards"
