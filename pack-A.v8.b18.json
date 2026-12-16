@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "A",
-  "version": 5,
+  "version": 8,
   "levels": [
     {
       "id": 1,
@@ -14,93 +14,143 @@
         "qc": 0
       },
       "timeLimit": 1200,
-      "boardWidth": 3,
-      "boardHeight": 3,
+      "boardWidth": 5,
+      "boardHeight": 5,
       "planningPhaseTimer": 0,
       "map": [
-        ["0", "0", "E"],
-        ["0", "W", "0"],
-        ["SU", "0", "0"]
+        ["0", "0", "0", "0", "E"],
+        ["0", "0", "0", "0", "0"],
+        ["0", "0", "0", "0", "0"],
+        ["0", "0", "0", "0", "0"],
+        ["SU", "0", "0", "0", "0"]
       ],
       "inventory": {
-        "SE": 1
+        "SE": 1,
+        "NW": 2,
+        "SW": 1,
+        "NE": 1
       },
       "packetDelays": [0],
       "lockThrottle": true,
+      "dialogues": ["Uplink established. Low-level access only.", "Route the packet to the green node."],
       "tutorial": {
         "skipGraceMs": 2500,
         "steps": [
           {
-            "type": "select",
+            "type": "drag",
             "tile": "SE",
-            "text": "Select the [ ╔ ] deflector (South/East Router) from your inventory.",
+            "targetX": 0,
+            "targetY": 0,
+            "text": "Drag the [ ╔ ] to the corner."
+          },
+          {
+            "type": "select",
+            "tile": "SW",
+            "ghost": "tap",
+            "text": "Tap the [ ╗ ].",
             "before": [
               {
-                "guide": {
-                  "url": "https://mtxgames.lk/guides/tiles/deflector_se/page_1.html",
-                  "title": "FIELD MANUAL // TACTICAL ROUTING",
-                  "subtitle": "SYSTEM DIRECTIVE // TILE PLACEMENT",
-                  "fallbackText": "Select the [ ╔ ] deflector from your inventory and place it in cell (0, 0) to route the payload away from the grid boundary.",
-                  "pages": [1, 2, 3]
-                }
+                "say": "Faster way: tap, then tap."
               }
             ]
           },
           {
             "type": "place",
-            "tile": "SE",
-            "targetX": 0,
+            "tile": "SW",
+            "targetX": 2,
             "targetY": 0,
-            "text": "Place the deflector in cell (0, 0) to redirect the packet away from the boundary."
+            "ghost": "tap",
+            "text": "Tap the top middle cell."
+          },
+          {
+            "type": "place",
+            "tile": "NW",
+            "targetX": 2,
+            "targetY": 2,
+            "ghost": "tap",
+            "text": "Next one's armed. Tap the centre."
+          },
+          {
+            "type": "select_cell",
+            "targetX": 2,
+            "targetY": 4,
+            "text": "Tap the bottom middle cell.",
+            "before": [
+              {
+                "say": "Or pick the cell first."
+              }
+            ]
+          },
+          {
+            "type": "fill_cell",
+            "tile": "NW",
+            "targetX": 2,
+            "targetY": 4,
+            "text": "Now tap the [ ╝ ].",
+            "ghost": "tap"
+          },
+          {
+            "type": "select_cell",
+            "targetX": 4,
+            "targetY": 4,
+            "text": "Mark the bottom right cell."
+          },
+          {
+            "type": "fill_cell",
+            "tile": "NE",
+            "targetX": 4,
+            "targetY": 4,
+            "text": "Send the [ ╚ ].",
+            "ghost": "tap"
+          },
+          {
+            "type": "swap",
+            "targetX": 2,
+            "targetY": 4,
+            "toX": 4,
+            "toY": 4,
+            "text": "Drag [ ╝ ] onto [ ╚ ].",
+            "before": [
+              {
+                "say": "Those two are backwards. Swap them."
+              }
+            ]
+          },
+          {
+            "type": "recall",
+            "targetX": 2,
+            "targetY": 2,
+            "text": "Double-tap the centre [ ╝ ].",
+            "before": [
+              {
+                "say": "The centre one blocks the route. Pull it back."
+              }
+            ]
           },
           {
             "type": "tap_node",
             "targetX": 0,
-            "targetY": 2,
-            "text": "Tap the compromised starter node to launch the payload!",
+            "targetY": 4,
+            "text": "Tap the start node.",
             "before": [
               {
-                "say": "Deflector locked. Trajectory routed away from the grid boundary."
-              },
-              {
-                "guide": {
-                  "url": "https://mtxgames.lk/guides/tiles/deflectors/page_1.html",
-                  "title": "FIELD MANUAL // DEFLECTOR DYNAMICS",
-                  "subtitle": "SYSTEM DIRECTIVE // 90° MULTI-VECTOR REDIRECTION",
-                  "fallbackText": "Deflectors redirect payloads at 90-degree angles. Use ╔, ╗, ╚, and ╝ to route signals safely around boundaries.",
-                  "pages": [1]
-                }
-              },
-              {
-                "say": "Initiate manual uplink from the compromised node."
-              },
-              {
-                "guide": {
-                  "url": "https://mtxgames.lk/guides/tiles/start_node/page_1.html",
-                  "title": "FIELD MANUAL // TACTICAL ROUTING",
-                  "subtitle": "SYSTEM DIRECTIVE // START NODE",
-                  "fallbackText": "Initiate manual uplink from the compromised node [ SU ] to launch the payload.",
-                  "pages": [1]
-                }
+                "say": "Route's clean. Launch it."
               }
             ]
           }
         ]
       },
       "moments": {
-        "victory": ["You were made for this.", "Let's proceed to the next node."]
+        "victory": ["You were made for this."]
       },
-      "dialogues": ["System breach successful. I've established a low-level uplink.", "Target is the green node. We need to route the payload there."],
-      "postPlacementDialogues": ["Deflector locked. Trajectory routed away from the grid boundary.", "Initiate manual uplink from the compromised node."],
-      "tutorialPhases": {
-        "placementGuideUrl": "https://mtxgames.lk/guides/tiles/deflector_se/page_1.html",
-        "deflectorGuideUrl": "https://mtxgames.lk/guides/tiles/deflectors/page_1.html",
-        "launchGuideUrl": "https://mtxgames.lk/guides/tiles/start_node/page_1.html"
+      "hud": {
+        "hide": ["gear", "hub"]
       },
       "reset": {
-        "epoch": 2,
+        "epoch": 3,
         "action": "reset_rewards"
-      }
+      },
+      "boardVersion": 2
     },
     {
       "id": 2,
@@ -117,10 +167,10 @@
       "initiateCountdown": 0,
       "planningPhaseTimer": 0,
       "map": [
-        ["E", "0", "0", "0"],
-        ["0", "0", "0", "0"],
-        ["0", "0", "0", "0"],
-        ["SR", "0", "0", "W"]
+        ["E", "0", "0", "ICE_BASIC"],
+        ["0", "0", "0", "ICE_BASIC"],
+        ["0", "0", "0", "ICE_BASIC"],
+        ["SR", "0", "0", "ICE_BASIC"]
       ],
       "inventory": {
         "NW": 1,
@@ -181,7 +231,7 @@
       },
       "speed": 80,
       "reset": {
-        "epoch": 3,
+        "epoch": 4,
         "action": "reset_rewards"
       }
     },
@@ -299,7 +349,7 @@
         "victory": ["Clean. That's how you read a node.", "Someone set that auto-launch on purpose. Whoever it is, they knew we were coming."]
       },
       "reset": {
-        "epoch": 2,
+        "epoch": 3,
         "action": "reset_rewards"
       }
     },
@@ -320,10 +370,10 @@
       "initiateCountdown": 3000,
       "packetDelays": [0, 1500, 1500],
       "map": [
-        ["W", "W", "W", "W", "W"],
         ["W", "0", "0", "0", "E"],
         ["W", "0", "W", "W", "W"],
-        ["0", "0", "0", "0", "W"],
+        ["W", "0", "W", "W", "0"],
+        ["0", "0", "0", "0", "0"],
         ["SU", "W", "W", "W", "W"]
       ],
       "inventory": {

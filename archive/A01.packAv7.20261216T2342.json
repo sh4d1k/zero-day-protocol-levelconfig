@@ -1,0 +1,99 @@
+{
+  "id": 1,
+  "title": "TARGET: LOCALHOST // TRAINING",
+  "speed": 120,
+  "cipherGate": false,
+  "baseRewards": {
+    "xp": 100,
+    "dc": 50,
+    "qc": 0
+  },
+  "timeLimit": 1200,
+  "boardWidth": 3,
+  "boardHeight": 3,
+  "planningPhaseTimer": 0,
+  "map": [
+    ["0", "0", "E"],
+    ["0", "W", "0"],
+    ["SU", "0", "0"]
+  ],
+  "inventory": {
+    "SE": 1
+  },
+  "packetDelays": [0],
+  "lockThrottle": true,
+  "tutorial": {
+    "skipGraceMs": 2500,
+    "steps": [
+      {
+        "type": "select",
+        "tile": "SE",
+        "text": "Select the [ ╔ ] deflector (South/East Router) from your inventory.",
+        "before": [
+          {
+            "guide": {
+              "url": "https://mtxgames.lk/guides/tiles/deflector_se/page_1.html",
+              "title": "FIELD MANUAL // TACTICAL ROUTING",
+              "subtitle": "SYSTEM DIRECTIVE // TILE PLACEMENT",
+              "fallbackText": "Select the [ ╔ ] deflector from your inventory and place it in cell (0, 0) to route the payload away from the grid boundary.",
+              "pages": [1, 2, 3]
+            }
+          }
+        ]
+      },
+      {
+        "type": "place",
+        "tile": "SE",
+        "targetX": 0,
+        "targetY": 0,
+        "text": "Place the deflector in cell (0, 0) to redirect the packet away from the boundary."
+      },
+      {
+        "type": "tap_node",
+        "targetX": 0,
+        "targetY": 2,
+        "text": "Tap the compromised starter node to launch the payload!",
+        "before": [
+          {
+            "say": "Deflector locked. Trajectory routed away from the grid boundary."
+          },
+          {
+            "guide": {
+              "url": "https://mtxgames.lk/guides/tiles/deflectors/page_1.html",
+              "title": "FIELD MANUAL // DEFLECTOR DYNAMICS",
+              "subtitle": "SYSTEM DIRECTIVE // 90° MULTI-VECTOR REDIRECTION",
+              "fallbackText": "Deflectors redirect payloads at 90-degree angles. Use ╔, ╗, ╚, and ╝ to route signals safely around boundaries.",
+              "pages": [1]
+            }
+          },
+          {
+            "say": "Initiate manual uplink from the compromised node."
+          },
+          {
+            "guide": {
+              "url": "https://mtxgames.lk/guides/tiles/start_node/page_1.html",
+              "title": "FIELD MANUAL // TACTICAL ROUTING",
+              "subtitle": "SYSTEM DIRECTIVE // START NODE",
+              "fallbackText": "Initiate manual uplink from the compromised node [ SU ] to launch the payload.",
+              "pages": [1]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "moments": {
+    "victory": ["You were made for this.", "Let's proceed to the next node."]
+  },
+  "dialogues": ["System breach successful. I've established a low-level uplink.", "Target is the green node. We need to route the payload there."],
+  "postPlacementDialogues": ["Deflector locked. Trajectory routed away from the grid boundary.", "Initiate manual uplink from the compromised node."],
+  "tutorialPhases": {
+    "placementGuideUrl": "https://mtxgames.lk/guides/tiles/deflector_se/page_1.html",
+    "deflectorGuideUrl": "https://mtxgames.lk/guides/tiles/deflectors/page_1.html",
+    "launchGuideUrl": "https://mtxgames.lk/guides/tiles/start_node/page_1.html"
+  },
+  "reset": {
+    "epoch": 3,
+    "action": "reset_rewards"
+  }
+}
