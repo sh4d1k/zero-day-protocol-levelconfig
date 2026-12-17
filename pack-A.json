@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "A",
-  "version": 11,
+  "version": 12,
   "levels": [
     {
       "id": 1,
@@ -147,7 +147,7 @@
         "hide": ["gear", "hub"]
       },
       "reset": {
-        "epoch": 3,
+        "epoch": 4,
         "action": "reset_rewards"
       },
       "boardVersion": 2
@@ -237,7 +237,7 @@
         "hide": ["gear", "hub"]
       },
       "reset": {
-        "epoch": 4,
+        "epoch": 5,
         "action": "reset_rewards"
       }
     },
@@ -319,7 +319,7 @@
       },
       "boardVersion": 2,
       "reset": {
-        "epoch": 3,
+        "epoch": 4,
         "action": "reset_rewards"
       }
     },
@@ -353,7 +353,11 @@
         "SW": 1
       },
       "dialogues": [],
-      "cipherGate": false
+      "cipherGate": false,
+      "reset": {
+        "epoch": 1,
+        "action": "reset_rewards"
+      }
     },
     {
       "id": 5,
@@ -456,7 +460,11 @@
           "3": ["Clean."]
         }
       },
-      "boardVersion": 2
+      "boardVersion": 2,
+      "reset": {
+        "epoch": 1,
+        "action": "reset_rewards"
+      }
     },
     {
       "id": 6,
@@ -491,6 +499,10 @@
           "target": "gear",
           "afterPlaced": 2
         }
+      },
+      "reset": {
+        "epoch": 1,
+        "action": "reset_rewards"
       }
     },
     {
@@ -523,7 +535,11 @@
         "pinLength": 0,
         "tutorial": "first_guess"
       },
-      "cipherDialogues": ["A Security Gateway. Every attempt burns one Proxy.", "Green: right number, right place. Yellow: right number, wrong place.", "Gray: not in the code. That key goes dark."]
+      "cipherDialogues": ["A Security Gateway. Every attempt burns one Proxy.", "Green: right number, right place. Yellow: right number, wrong place.", "Gray: not in the code. That key goes dark."],
+      "reset": {
+        "epoch": 1,
+        "action": "reset_rewards"
+      }
     },
     {
       "id": 8,
@@ -554,7 +570,11 @@
       },
       "cipherGate": false,
       "dialogues": ["New tool: the U-Turn pad. It sends the packet straight back."],
-      "boardVersion": 2
+      "boardVersion": 2,
+      "reset": {
+        "epoch": 1,
+        "action": "reset_rewards"
+      }
     },
     {
       "id": 9,
