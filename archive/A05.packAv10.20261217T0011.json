@@ -1,0 +1,29 @@
+{
+  "id": 5,
+  "title": "TARGET: MAINFRAME // RECYCLE",
+  "speed": 120,
+  "cipherGate": false,
+  "baseRewards": {
+    "xp": 200,
+    "dc": 100,
+    "qc": 0
+  },
+  "timeLimit": 40,
+  "boardWidth": 5,
+  "boardHeight": 5,
+  "planningPhaseTimer": 5000,
+  "initiateCountdown": 3000,
+  "packetDelays": [0, 1500, 1500],
+  "map": [
+    ["W", "0", "0", "0", "E"],
+    ["W", "0", "W", "W", "W"],
+    ["W", "0", "W", "W", "0"],
+    ["0", "0", "0", "0", "0"],
+    ["SU", "W", "W", "W", "W"]
+  ],
+  "inventory": {
+    "SE": 1,
+    "NW": 1
+  },
+  "dialogues": ["Resources are low. We only have two deflectors for this entire sector.", "You'll need to 'hot-swap' your hardware. Once a packet passes a deflector, it's no longer needed there.", "Hold the Overclock Gear down to slow time, then tap a placed deflector to pull it back into your inventory.", "Recycle your tools to reach the server. Efficiency is the only way through."]
+}

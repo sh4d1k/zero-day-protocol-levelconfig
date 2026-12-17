@@ -1,0 +1,39 @@
+{
+  "id": 8,
+  "title": "TARGET: DATA VAULT // DEEP DIVE",
+  "speed": 120,
+  "baseRewards": {
+    "xp": 250,
+    "dc": 125,
+    "qc": 0
+  },
+  "timeLimit": 40,
+  "boardWidth": 4,
+  "boardHeight": 4,
+  "planningPhaseTimer": 10000,
+  "initiateCountdown": 3000,
+  "packetDelays": [0, 2000, 2000, 2000],
+  "map": [
+    ["0", "0", "0", "E"],
+    ["0", "W", "W", "W"],
+    ["0", "0", "0", "0"],
+    ["SR", "0", "W", "W"]
+  ],
+  "inventory": {
+    "NW": 1,
+    "SW": 1,
+    "NE": 1,
+    "SE": 1
+  },
+  "cipherConfig": {
+    "pinLength": 0,
+    "allowDuplicates": [0, 0, 0, 0],
+    "autoDisableDeadNodes": [1, 0, 0, 100],
+    "autoLockMatches": [0, 0, 0, 0],
+    "scrambleKeypad": [0, 0, 0, 0],
+    "hiddenHistory": [0, 0, 0, 0],
+    "obfuscateFeedback": [0, 0, 0, 0]
+  },
+  "cipherDialogues": ["Wait. The Data Vault is protected by a Security Gateway.", "I've tapped into their proxy network, but every attempt burns one of our Proxies.", "Green: Correct number, correct position.", "Yellow: Correct number, wrong position.", "Red/Dark Gray: Dead signal. This number is not in the sequence.", "Crack the code to bypass the lock. Don't waste our connection."],
+  "dialogues": ["We're approaching the Data Vault's inner sanctum.", "The grid is larger, and the firewall patterns are tighter. No more hand-holding.", "Trust your instincts. Get that data."]
+}

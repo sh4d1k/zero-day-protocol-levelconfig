@@ -1,17 +1,22 @@
 {
   "schema": 1,
-  "publishedAt": "2026-12-17T00:09:07.381Z",
+  "publishedAt": "2026-12-17T00:11:18.552Z",
   "packs": {
     "A": {
-      "version": 10,
-      "file": "pack-A.v10.json",
-      "sha256": "d13385a757e67e3cd9af40f4e84a54f938cd76ad13e94226d6567c0bdca0cdbf",
+      "version": 11,
+      "file": "pack-A.v11.json",
+      "sha256": "0924d619cb5aa82822ad6e8290ecd45dc32096a6ec6726703c9e52eaf7e1553a",
       "minBuildCode": 17,
       "variants": [
         {
           "minBuildCode": 18,
-          "file": "pack-A.v10.b18.json",
-          "sha256": "603aa05bf9b46dd739789ac3eadd07e2bbcb03507257a60055f6babf44483b10"
+          "file": "pack-A.v11.b18.json",
+          "sha256": "9075a0be1e8bee6e6a677ca613f620a5bde94ad58be78670839981c45265255e"
+        },
+        {
+          "minBuildCode": 19,
+          "file": "pack-A.v11.b19.json",
+          "sha256": "08c6cc684c67bb735969607fd4bf5954953eb47a6fd566e0d21c8966e544cded"
         }
       ]
     },
@@ -48,13 +53,13 @@
   },
   "layouts": {
     "stable": {
-      "BOOT_ORIGIN": [1, 2, 3, 5, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32],
+      "BOOT_ORIGIN": [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32],
       "NEXUS": [101],
       "PROPEDIEM": [201]
     },
     "groups": {
       "QA": {
-        "BOOT_ORIGIN": [1, 2, 3, 1610, 1603, 1605, 1609, 1604, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+        "BOOT_ORIGIN": [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
       }
     }
   }

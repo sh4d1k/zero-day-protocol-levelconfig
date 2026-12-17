@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "A",
-  "version": 10,
+  "version": 11,
   "levels": [
     {
       "id": 1,
@@ -324,7 +324,142 @@
       }
     },
     {
+      "id": 4,
+      "title": "TARGET: CORE SERVER // THE GAUNTLET",
+      "speed": 120,
+      "baseRewards": {
+        "xp": 400,
+        "dc": 200,
+        "qc": 0
+      },
+      "timeLimit": 40,
+      "boardWidth": 6,
+      "boardHeight": 6,
+      "planningPhaseTimer": 15000,
+      "initiateCountdown": 5000,
+      "packetDelays": [1000, 1000, 1000, 1000, 1000],
+      "map": [
+        ["W", "W", "W", "W", "W", "W"],
+        ["W", "0", "0", "0", "0", "E"],
+        ["W", "0", "W", "W", "W", "W"],
+        ["W", "0", "0", "0", "0", "W"],
+        ["W", "W", "W", "W", "0", "W"],
+        ["SR", "0", "0", "0", "0", "W"]
+      ],
+      "inventory": {
+        "NW": 2,
+        "SE": 2,
+        "NE": 1,
+        "SW": 1
+      },
+      "dialogues": [],
+      "cipherGate": false
+    },
+    {
       "id": 5,
+      "title": "TARGET: RELAY // INCIDENT LOG",
+      "speed": 120,
+      "cipherGate": false,
+      "baseRewards": {
+        "xp": 175,
+        "dc": 85,
+        "qc": 0
+      },
+      "timeLimit": 40,
+      "boardWidth": 5,
+      "boardHeight": 5,
+      "initiateCountdown": 3000,
+      "planningPhaseTimer": 0,
+      "map": [
+        ["PSE", "0", "0", "0", "E"],
+        ["0", "0", "0", "0", "0"],
+        ["B", "0", "B", "0", "B"],
+        ["0", "0", "0", "0", "0"],
+        ["SU", "0", "0", "B", "0"]
+      ],
+      "inventory": {
+        "SW": 1,
+        "NE": 1,
+        "NW": 1
+      },
+      "packetDelays": [0, 0],
+      "dialogues": [],
+      "tutorial": {
+        "nonBlocking": true,
+        "steps": [
+          {
+            "type": "select",
+            "tile": "SW",
+            "ghost": "tap",
+            "before": [
+              {
+                "say": "Yellow cells are energy caches. Collect all 4."
+              },
+              {
+                "guide": {
+                  "url": "https://mtxgames.lk/guides/tiles/energy_block/page_1.html",
+                  "title": "FIELD MANUAL // ENERGY CACHE",
+                  "subtitle": "SYSTEM DIRECTIVE // DOUBLE-EDGED PROTOCOL",
+                  "fallbackText": "Energy caches are a double-edged sword: route the payload through them to strengthen the uplink, leave them behind and the system punishes you.",
+                  "pages": [1]
+                }
+              }
+            ]
+          },
+          {
+            "type": "place",
+            "tile": "SW",
+            "targetX": 2,
+            "targetY": 0,
+            "ghost": "tap"
+          },
+          {
+            "type": "place",
+            "tile": "NE",
+            "targetX": 2,
+            "targetY": 4,
+            "ghost": "tap"
+          },
+          {
+            "type": "place",
+            "tile": "NW",
+            "targetX": 4,
+            "targetY": 4,
+            "ghost": "tap"
+          },
+          {
+            "type": "tap_node",
+            "targetX": 0,
+            "targetY": 4
+          },
+          {
+            "type": "recall",
+            "targetX": 2,
+            "targetY": 0,
+            "waitCell": {
+              "x": 2,
+              "y": 1
+            }
+          },
+          {
+            "type": "tap_node",
+            "targetX": 0,
+            "targetY": 4
+          }
+        ]
+      },
+      "moments": {
+        "victoryByStars": {
+          "0": ["Not enough Energy. Collect all 4 for Root access."],
+          "1": ["Not enough Energy. Collect all 4 for Root access."],
+          "2": ["Not enough Energy. Collect all 4 for Root access."],
+          "3": ["Clean."]
+        }
+      },
+      "boardVersion": 2
+    },
+    {
+      "id": 6,
       "title": "TARGET: MAINFRAME // RECYCLE",
       "speed": 120,
       "cipherGate": false,
@@ -350,46 +485,76 @@
         "SE": 1,
         "NW": 1
       },
-      "dialogues": ["Resources are low. We only have two deflectors for this entire sector.", "You'll need to 'hot-swap' your hardware. Once a packet passes a deflector, it's no longer needed there.", "Hold the Overclock Gear down to slow time, then tap a placed deflector to pull it back into your inventory.", "Recycle your tools to reach the server. Efficiency is the only way through."]
+      "dialogues": ["Two deflectors. Three corners.", "Placed tiles can be moved mid-run."],
+      "moments": {
+        "retryHint": {
+          "target": "gear",
+          "afterPlaced": 2
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "CORRIDOR // TRACE BURST",
+      "speed": 100,
+      "baseRewards": {
+        "xp": 300,
+        "dc": 150,
+        "qc": 0
+      },
+      "timeLimit": 20,
+      "boardWidth": 9,
+      "boardHeight": 6,
+      "planningPhaseTimer": 10000,
+      "initiateCountdown": 3000,
+      "packetDelays": [0, 0, 0, 0, 0],
+      "map": [
+        ["SR", "0", "0", "0", "EMP", "0", "0", "0", "PSW"],
+        ["PSE", "0", "0", "0", "0", "0", "0", "0", "0"],
+        ["PNE", "0", "0", "0", "0", "0", "0", "0", "PSW"],
+        ["PSE", "0", "0", "0", "0", "0", "0", "0", "0"],
+        ["0", "0", "PSE", "0", "PSW", "0", "PSE", "0", "PSW"],
+        ["PNE", "0", "PNW", "0", "PNE", "0", "0", "0", "E"]
+      ],
+      "inventory": {
+        "NW": 1
+      },
+      "cipherConfig": {
+        "pinLength": 0,
+        "tutorial": "first_guess"
+      },
+      "cipherDialogues": ["A Security Gateway. Every attempt burns one Proxy.", "Green: right number, right place. Yellow: right number, wrong place.", "Gray: not in the code. That key goes dark."]
     },
     {
       "id": 8,
-      "title": "TARGET: DATA VAULT // DEEP DIVE",
+      "title": "TARGET: AUX NODE // U-TURN TEST",
       "speed": 120,
       "baseRewards": {
-        "xp": 250,
-        "dc": 125,
+        "xp": 100,
+        "dc": 50,
         "qc": 0
       },
       "timeLimit": 40,
       "boardWidth": 4,
-      "boardHeight": 4,
-      "planningPhaseTimer": 10000,
+      "boardHeight": 3,
+      "planningPhaseTimer": 5000,
       "initiateCountdown": 3000,
-      "packetDelays": [0, 2000, 2000, 2000],
+      "packetDelays": [0, 1500, 1500],
       "map": [
         ["0", "0", "0", "E"],
-        ["0", "W", "W", "W"],
         ["0", "0", "0", "0"],
-        ["SR", "0", "W", "W"]
+        ["SR", "0", "0", "UT"]
       ],
       "inventory": {
-        "NW": 1,
-        "SW": 1,
-        "NE": 1,
-        "SE": 1
+        "SE": 1,
+        "NE": 1
       },
       "cipherConfig": {
-        "pinLength": 0,
-        "allowDuplicates": [0, 0, 0, 0],
-        "autoDisableDeadNodes": [1, 0, 0, 100],
-        "autoLockMatches": [0, 0, 0, 0],
-        "scrambleKeypad": [0, 0, 0, 0],
-        "hiddenHistory": [0, 0, 0, 0],
-        "obfuscateFeedback": [0, 0, 0, 0]
+        "pinLength": 0
       },
-      "cipherDialogues": ["Wait. The Data Vault is protected by a Security Gateway.", "I've tapped into their proxy network, but every attempt burns one of our Proxies.", "Green: Correct number, correct position.", "Yellow: Correct number, wrong position.", "Red/Dark Gray: Dead signal. This number is not in the sequence.", "Crack the code to bypass the lock. Don't waste our connection."],
-      "dialogues": ["We're approaching the Data Vault's inner sanctum.", "The grid is larger, and the firewall patterns are tighter. No more hand-holding.", "Trust your instincts. Get that data."]
+      "cipherGate": false,
+      "dialogues": ["New tool: the U-Turn pad. It sends the packet straight back."],
+      "boardVersion": 2
     },
     {
       "id": 9,
