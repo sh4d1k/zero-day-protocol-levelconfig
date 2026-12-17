@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "A",
-  "version": 9,
+  "version": 10,
   "levels": [
     {
       "id": 1,
@@ -243,41 +243,61 @@
     },
     {
       "id": 3,
-      "title": "TARGET: RELAY // INCIDENT LOG",
+      "title": "TARGET: DATA VAULT // DEEP DIVE",
       "speed": 120,
-      "cipherGate": false,
       "baseRewards": {
-        "xp": 175,
-        "dc": 85,
+        "xp": 250,
+        "dc": 125,
         "qc": 0
       },
       "timeLimit": 40,
-      "boardWidth": 5,
-      "boardHeight": 5,
+      "boardWidth": 4,
+      "boardHeight": 4,
+      "planningPhaseTimer": 5000,
       "initiateCountdown": 3000,
-      "planningPhaseTimer": 0,
+      "packetDelays": [2000, 2000, 0],
       "map": [
-        ["PSE", "0", "0", "0", "E"],
-        ["0", "0", "0", "0", "0"],
-        ["B", "0", "B", "0", "B"],
-        ["0", "0", "0", "0", "0"],
-        ["SU", "0", "0", "B", "0"]
+        ["0", "0", "0", "E"],
+        ["0", "W", "W", "W"],
+        ["0", "0", "0", "0"],
+        ["SR", "0", "W", "W"]
       ],
       "inventory": {
-        "SW": 1,
         "NW": 1,
-        "NE": 1
+        "SW": 1,
+        "NE": 1,
+        "SE": 1
       },
-      "packetDelays": [2000, 2000, 0],
-      "dialogues": ["Incident report from the last node just came in. That packet didn't launch by accident.", "The node was set to auto-launch. It fired before you could even touch the board.", "Freezing time to stop it nearly burned us out. We can't let that happen again.", "Everything we needed to know was right there, in the integrity hub."],
+      "cipherConfig": {
+        "pinLength": 0,
+        "allowDuplicates": [0, 0, 0, 0],
+        "autoDisableDeadNodes": [1, 0, 0, 100],
+        "autoLockMatches": [0, 0, 0, 0],
+        "scrambleKeypad": [0, 0, 0, 0],
+        "hiddenHistory": [0, 0, 0, 0],
+        "obfuscateFeedback": [0, 0, 0, 0]
+      },
+      "cipherDialogues": ["Wait. The Data Vault is protected by a Security Gateway.", "I've tapped into their proxy network, but every attempt burns one of our Proxies.", "Green: Correct number, correct position.", "Yellow: Correct number, wrong position.", "Red/Dark Gray: Dead signal. This number is not in the sequence.", "Crack the code to bypass the lock. Don't waste our connection."],
+      "dialogues": ["That last node's packet didn't launch by accident. The node was rigged."],
+      "cipherGate": false,
+      "moments": {
+        "victory": ["Whoever rigged that node knew we were coming."],
+        "manualIdle": {
+          "afterMs": 4000,
+          "say": "Tap to release the locked packet.",
+          "ghost": true
+        }
+      },
       "tutorial": {
         "steps": [
           {
-            "type": "select_cell",
-            "targetX": 4,
-            "targetY": 4,
-            "text": "Tap the empty corner cell, bottom right. That marks where the next tile goes.",
+            "type": "select",
+            "tile": "NW",
+            "text": "Pick up the [ ╝ ].",
             "before": [
+              {
+                "install": "hub"
+              },
               {
                 "guide": {
                   "url": "https://mtxgames.lk/guides/hud/integrity_hub/page_1.html",
@@ -288,72 +308,16 @@
                 }
               },
               {
-                "say": "Read the hub before every run. It tells you how many packets we're sending, and when each one goes."
-              },
-              {
-                "say": "Now, the route. That grey deflector in the corner is welded into the grid. We bring the rest."
+                "say": "From now on, read the integrity hub before every run."
               }
             ]
-          },
-          {
-            "type": "fill_cell",
-            "tile": "NW",
-            "targetX": 4,
-            "targetY": 4,
-            "text": "Now tap the [ ╝ ] in your inventory. It flies straight to the marked cell."
-          },
-          {
-            "type": "select_cell",
-            "targetX": 2,
-            "targetY": 0,
-            "text": "Mark the top cell of the middle column.",
-            "before": [
-              {
-                "say": "See the yellow cells? Energy caches."
-              },
-              {
-                "guide": {
-                  "url": "https://mtxgames.lk/guides/tiles/energy_block/page_1.html",
-                  "title": "FIELD MANUAL // ENERGY CACHE",
-                  "subtitle": "SYSTEM DIRECTIVE // DOUBLE-EDGED PROTOCOL",
-                  "fallbackText": "Energy caches are a double-edged sword: route the payload through them to strengthen the uplink, leave them behind and the system punishes you.",
-                  "pages": [1]
-                }
-              },
-              {
-                "say": "Energy is a double-edged sword. Run the payload through it and the uplink holds stronger. Leave it behind and the system punishes us."
-              },
-              {
-                "say": "So we take every cache on this node."
-              }
-            ]
-          },
-          {
-            "type": "fill_cell",
-            "tile": "SW",
-            "targetX": 2,
-            "targetY": 0,
-            "text": "Send the [ ╗ ] there. It turns the payload down through the middle cache."
-          },
-          {
-            "type": "select_cell",
-            "targetX": 2,
-            "targetY": 4,
-            "text": "Now mark the bottom cell of the same column."
-          },
-          {
-            "type": "fill_cell",
-            "tile": "NE",
-            "targetX": 2,
-            "targetY": 4,
-            "text": "Send the [ ╚ ]. It turns the payload right, through the last caches and up to the server."
           }
-        ],
-        "successMessage": "Route locked. Watch the hub."
+        ]
       },
-      "moments": {
-        "victory": ["Clean. That's how you read a node.", "Someone set that auto-launch on purpose. Whoever it is, they knew we were coming."]
+      "hud": {
+        "hide": ["hub"]
       },
+      "boardVersion": 2,
       "reset": {
         "epoch": 3,
         "action": "reset_rewards"
