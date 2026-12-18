@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "A",
-  "version": 12,
+  "version": 13,
   "levels": [
     {
       "id": 1,
@@ -231,7 +231,7 @@
         "successMessage": "Good. The gear is yours now. Keep it steady."
       },
       "moments": {
-        "victory": ["Close call, partner.", "Gear on the wrong side? Move it in SETTINGS."]
+        "victory": ["Close call, partner.", "Gear on the wrong side? Move it in {SETTINGS|settings}."]
       },
       "hud": {
         "hide": ["gear", "hub"]
@@ -533,7 +533,19 @@
       },
       "cipherConfig": {
         "pinLength": 0,
-        "tutorial": "first_guess"
+        "tutorial": "first_guess",
+        "tutorialDialogues": ["A Security Gateway. Punch in any 3 digits and hit SUBMIT. Let's see what it tells us.", "Every SUBMIT burns one Proxy. Don't waste them."],
+        "afterFirstGuess": {
+          "delayMs": 2000,
+          "say": "See the colours? That's the gate talking back.",
+          "guide": {
+            "url": "https://mtxgames.lk/guides/cipher/gateway/page_1.html",
+            "title": "FIELD MANUAL // CIPHER GATE",
+            "subtitle": "READ THE FEEDBACK",
+            "fallbackText": "Green: right digit, right slot. Yellow: right digit, wrong slot. Gray: not in the code - its key goes dark.",
+            "pages": [1]
+          }
+        }
       },
       "cipherDialogues": ["A Security Gateway. Every attempt burns one Proxy.", "Green: right number, right place. Yellow: right number, wrong place.", "Gray: not in the code. That key goes dark."],
       "reset": {

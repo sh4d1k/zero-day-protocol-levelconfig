@@ -1,36 +1,36 @@
 {
   "schema": 1,
-  "publishedAt": "2026-12-17T00:14:07.831Z",
+  "publishedAt": "2026-12-18T23:52:03.715Z",
   "packs": {
     "A": {
-      "version": 12,
-      "file": "pack-A.v12.json",
-      "sha256": "d18a3422e429f9f75012c9f661b1be744877b17b81cca0eff898e8cb1562c748",
+      "version": 13,
+      "file": "pack-A.v13.json",
+      "sha256": "e8a35a86b48d25f22cbb26feecc4af7840a1c6203f6e970730b2d691beb80271",
       "minBuildCode": 17,
       "variants": [
         {
           "minBuildCode": 18,
-          "file": "pack-A.v12.b18.json",
-          "sha256": "ee0cea88253a998bafe3d3390d69e44b9b98da2df45e997a44e0e7ad01e96099"
+          "file": "pack-A.v13.b18.json",
+          "sha256": "d0142b21884803744e826ec1fc2a2a5b573edf39782952d7ead8bace605c0eff"
         },
         {
           "minBuildCode": 19,
-          "file": "pack-A.v12.b19.json",
-          "sha256": "0fd9e0d5699dfd9977622424e13b6e3fd02c83bc45e5679039b67b4c46fbf0c9"
+          "file": "pack-A.v13.b19.json",
+          "sha256": "78587e6b20ed49ee1e811e6ce4c8641ae79f30bd42babee578a35462c1dd40b0"
         }
       ]
     },
     "B": {
-      "version": 1,
-      "file": "pack-B.v1.json",
-      "sha256": "f1824c7a8221556de127dcac8a72ca0ff9c19acc5fcd5bf1d3d37e36232665b8",
-      "minBuildCode": 14
+      "version": 2,
+      "file": "pack-B.v2.json",
+      "sha256": "0b6a7fc977360d33029a10b149190eccb449d67e262f230de7832c602050ee1c",
+      "minBuildCode": 17
     },
     "C": {
-      "version": 1,
-      "file": "pack-C.v1.json",
-      "sha256": "e642a7c75c4819e506aaff76368ca8d74620327f529f642d5105e66a1e0cebc3",
-      "minBuildCode": 14
+      "version": 2,
+      "file": "pack-C.v2.json",
+      "sha256": "90d8eb24d32f85728af497795e2bad10cb13fc0d692f82e417b4a24db5d73876",
+      "minBuildCode": 17
     },
     "Q": {
       "version": 20,
@@ -59,7 +59,7 @@
     },
     "groups": {
       "QA": {
-        "BOOT_ORIGIN": [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+        "BOOT_ORIGIN": [1601, 1602, 1608, 1610, 1603, 1605, 1609, 1604, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
       }
     }
   }
