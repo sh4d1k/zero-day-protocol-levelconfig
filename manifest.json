@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "publishedAt": "2026-12-25T08:37:07.625Z",
+  "publishedAt": "2026-12-25T08:53:50.273Z",
   "packs": {
     "A": {
       "version": 13,
@@ -33,20 +33,20 @@
       "minBuildCode": 17
     },
     "Q": {
-      "version": 21,
-      "file": "pack-Q.v21.json",
-      "sha256": "330626fc7f447f00984aef52d993345f8af47f2dc0cf2354fd199689c8aaa22d",
+      "version": 22,
+      "file": "pack-Q.v22.json",
+      "sha256": "e318bd39181b22d292d49ddd1741ab39874f1463a25e2f1932b47efb7cd9944e",
       "minBuildCode": 17,
       "variants": [
         {
           "minBuildCode": 18,
-          "file": "pack-Q.v21.b18.json",
-          "sha256": "f55907863c0f67c89eca9ca9a019274b087790ae337df186febe93d4c8f05260"
+          "file": "pack-Q.v22.b18.json",
+          "sha256": "1ed2766e2fb87759336f9982ca71dccb82d1235aa3c48d10dc49a1cc0cf7d1e6"
         },
         {
           "minBuildCode": 19,
-          "file": "pack-Q.v21.b19.json",
-          "sha256": "dfa508fa664598a308106125246ac952e1b6a12e28c901a311f88cc1d3bb71fd"
+          "file": "pack-Q.v22.b19.json",
+          "sha256": "87c034b652470fd92bb3b50e306ee555d0eb386dfea114c11049c326cdd7efc2"
         }
       ]
     }

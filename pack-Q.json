@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "Q",
-  "version": 21,
+  "version": 22,
   "levels": [
     {
       "id": 1601,
@@ -640,7 +640,7 @@
         ]
       },
       "moments": {
-        "victory": ["See how deflectors guide the packet? Next node, you place them."]
+        "victory": ["Nice. Those deflectors did the work for us."]
       },
       "hud": {
         "hide": ["gear", "hub"]
