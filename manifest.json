@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "publishedAt": "2026-12-25T08:53:50.273Z",
+  "publishedAt": "2026-12-25T09:01:48.214Z",
   "packs": {
     "A": {
       "version": 13,
@@ -33,20 +33,20 @@
       "minBuildCode": 17
     },
     "Q": {
-      "version": 22,
-      "file": "pack-Q.v22.json",
-      "sha256": "e318bd39181b22d292d49ddd1741ab39874f1463a25e2f1932b47efb7cd9944e",
+      "version": 23,
+      "file": "pack-Q.v23.json",
+      "sha256": "fd2f42e51129d05eec9c084c426121439084a751cf4ee657ff8c44245d575d42",
       "minBuildCode": 17,
       "variants": [
         {
           "minBuildCode": 18,
-          "file": "pack-Q.v22.b18.json",
-          "sha256": "1ed2766e2fb87759336f9982ca71dccb82d1235aa3c48d10dc49a1cc0cf7d1e6"
+          "file": "pack-Q.v23.b18.json",
+          "sha256": "9bbce6f88227e94a57d8498f8da0ce231867c795dad4f38f65ff0581faaae1b7"
         },
         {
           "minBuildCode": 19,
-          "file": "pack-Q.v22.b19.json",
-          "sha256": "87c034b652470fd92bb3b50e306ee555d0eb386dfea114c11049c326cdd7efc2"
+          "file": "pack-Q.v23.b19.json",
+          "sha256": "4f69817b38c16960426872a2718df6e59d7ad391433219fedfe8c945b9402550"
         }
       ]
     }
@@ -59,7 +59,7 @@
     },
     "groups": {
       "QA": {
-        "BOOT_ORIGIN": [1611, 1612, 1601, 1602, 1608, 1610, 1603, 1605, 1609, 1604, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+        "BOOT_ORIGIN": [1611, 1612, 1613, 1602, 1608, 1610, 1603, 1605, 1609, 1604, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
       }
     }
   }
