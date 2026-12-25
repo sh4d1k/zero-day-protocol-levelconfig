@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "Q",
-  "version": 14,
+  "version": 21,
   "levels": [
     {
       "id": 1601,
@@ -142,6 +142,9 @@
       },
       "moments": {
         "victory": ["You were made for this."]
+      },
+      "hud": {
+        "hide": ["gear", "hub"]
       }
     },
     {
@@ -189,6 +192,9 @@
               },
               {
                 "say": "Take my OVERCLOCK GEAR. Use it well."
+              },
+              {
+                "install": "gear"
               }
             ]
           },
@@ -221,6 +227,9 @@
       },
       "moments": {
         "victory": ["Close call, partner.", "Gear on the wrong side? Move it in SETTINGS."]
+      },
+      "hud": {
+        "hide": ["gear", "hub"]
       }
     },
     {
@@ -247,39 +256,20 @@
       ],
       "inventory": {
         "SW": 1,
-        "NW": 1,
-        "NE": 1
+        "NE": 1,
+        "NW": 1
       },
-      "packetDelays": [2000, 2000, 0],
+      "packetDelays": [0, 0],
       "dialogues": [],
       "tutorial": {
         "steps": [
           {
-            "type": "select_cell",
-            "targetX": 4,
-            "targetY": 4,
-            "text": "Tap the empty corner.",
+            "type": "select",
+            "tile": "SW",
+            "ghost": "tap",
             "before": [
               {
-                "say": "The grey corner deflector is welded in. We bring the rest."
-              }
-            ]
-          },
-          {
-            "type": "fill_cell",
-            "tile": "NW",
-            "targetX": 4,
-            "targetY": 4,
-            "text": "Now tap the [ ╝ ]."
-          },
-          {
-            "type": "select_cell",
-            "targetX": 2,
-            "targetY": 0,
-            "text": "Mark the top middle cell.",
-            "before": [
-              {
-                "say": "Yellow cells are energy caches. Take every one."
+                "say": "Yellow cells are energy caches. Collect all 4."
               },
               {
                 "guide": {
@@ -290,65 +280,84 @@
                   "pages": [1]
                 }
               }
-            ]
+            ],
+            "text": "Follow the ghost."
           },
           {
-            "type": "fill_cell",
+            "type": "place",
             "tile": "SW",
             "targetX": 2,
             "targetY": 0,
-            "text": "Send the [ ╗ ]."
+            "ghost": "tap",
+            "text": "Follow the ghost."
           },
           {
-            "type": "select_cell",
-            "targetX": 2,
-            "targetY": 4,
-            "text": "Mark the bottom middle cell."
-          },
-          {
-            "type": "fill_cell",
+            "type": "place",
             "tile": "NE",
             "targetX": 2,
             "targetY": 4,
-            "text": "Send the [ ╚ ]."
+            "ghost": "tap",
+            "text": "Follow the ghost."
+          },
+          {
+            "type": "place",
+            "tile": "NW",
+            "targetX": 4,
+            "targetY": 4,
+            "ghost": "tap",
+            "text": "Follow the ghost."
+          },
+          {
+            "type": "tap_node",
+            "targetX": 0,
+            "targetY": 4,
+            "text": "Follow the ghost."
+          },
+          {
+            "type": "recall",
+            "targetX": 2,
+            "targetY": 0,
+            "text": "Follow the ghost."
+          },
+          {
+            "type": "tap_node",
+            "targetX": 0,
+            "targetY": 4,
+            "text": "Follow the ghost."
           }
-        ],
-        "successMessage": "Route locked. Watch the hub."
-      },
-      "moments": {
-        "victory": ["Clean. That's how you read a node."]
+        ]
       }
     },
     {
       "id": 1604,
-      "title": "CORRIDOR // TRACE BURST",
+      "title": "TARGET: AUX NODE // U-TURN TEST",
+      "speed": 120,
       "baseRewards": {
         "xp": 100,
         "dc": 50,
         "qc": 0
       },
-      "boardWidth": 9,
-      "boardHeight": 6,
+      "timeLimit": 40,
+      "boardWidth": 4,
+      "boardHeight": 3,
+      "planningPhaseTimer": 5000,
+      "initiateCountdown": 3000,
+      "packetDelays": [0, 1500, 1500],
       "map": [
-        ["SR", "0", "0", "0", "EMP", "0", "0", "0", "PSW"],
-        ["PSE", "0", "0", "0", "0", "0", "0", "0", "0"],
-        ["PNE", "0", "0", "0", "0", "0", "0", "0", "PSW"],
-        ["PSE", "0", "0", "0", "0", "0", "0", "0", "0"],
-        ["0", "0", "PSE", "0", "PSW", "0", "PSE", "0", "PSW"],
-        ["PNE", "0", "PNW", "0", "PNE", "0", "0", "0", "E"]
+        ["0", "0", "0", "E"],
+        ["0", "0", "0", "0"],
+        ["SR", "0", "0", "UT"]
       ],
       "inventory": {
-        "NW": 1
+        "SE": 1,
+        "NE": 1
       },
-      "packetDelays": [0, 0, 0, 0, 0],
-      "timeLimit": 20,
       "cipherConfig": {
         "pinLength": 0
       },
       "cipherGate": false,
-      "speed": 100,
-      "initiateCountdown": 3000,
-      "planningPhaseTimer": 10000
+      "dialogues": ["New tool: the U-Turn pad. It sends the packet straight back."],
+      "boardVersion": 2
     },
     {
       "id": 1605,
@@ -377,12 +386,12 @@
         "SE": 1,
         "NW": 1
       },
-      "dialogues": ["Only two deflectors this time.", "Once a packet passes one, double-tap it back and reuse it."],
+      "dialogues": ["Two deflectors. Three corners.", "Placed tiles can be moved mid-run."],
       "reset": {
         "epoch": 5,
         "action": "reset_rewards"
       },
-      "boardVersion": 2
+      "boardVersion": 3
     },
     {
       "id": 1608,
@@ -428,7 +437,12 @@
       },
       "cipherGate": false,
       "moments": {
-        "victory": ["Whoever rigged that node knew we were coming."]
+        "victory": ["Whoever rigged that node knew we were coming."],
+        "manualIdle": {
+          "afterMs": 4000,
+          "say": "Tap to release the locked packet.",
+          "ghost": true
+        }
       },
       "tutorial": {
         "steps": [
@@ -437,6 +451,9 @@
             "tile": "NW",
             "text": "Pick up the [ ╝ ].",
             "before": [
+              {
+                "install": "hub"
+              },
               {
                 "guide": {
                   "url": "https://mtxgames.lk/guides/hud/integrity_hub/page_1.html",
@@ -453,41 +470,46 @@
           }
         ]
       },
+      "hud": {
+        "hide": ["hub"]
+      },
       "boardVersion": 2
     },
     {
       "id": 1609,
-      "title": "TARGET: AUX NODE // U-TURN TEST",
-      "speed": 120,
+      "title": "CORRIDOR // TRACE BURST",
+      "speed": 100,
       "baseRewards": {
         "xp": 300,
         "dc": 150,
         "qc": 0
       },
-      "timeLimit": 40,
-      "boardWidth": 4,
-      "boardHeight": 3,
-      "planningPhaseTimer": 5000,
+      "timeLimit": 20,
+      "boardWidth": 9,
+      "boardHeight": 6,
+      "planningPhaseTimer": 10000,
       "initiateCountdown": 3000,
-      "packetDelays": [0, 1500, 1500],
+      "packetDelays": [0, 0, 0, 0, 0],
       "map": [
-        ["0", "0", "0", "E"],
-        ["0", "0", "0", "0"],
-        ["SR", "0", "0", "UT"]
+        ["SR", "0", "0", "0", "EMP", "0", "0", "0", "PSW"],
+        ["PSE", "0", "0", "0", "0", "0", "0", "0", "0"],
+        ["PNE", "0", "0", "0", "0", "0", "0", "0", "PSW"],
+        ["PSE", "0", "0", "0", "0", "0", "0", "0", "0"],
+        ["0", "0", "PSE", "0", "PSW", "0", "PSE", "0", "PSW"],
+        ["PNE", "0", "PNW", "0", "PNE", "0", "0", "0", "E"]
       ],
       "inventory": {
-        "SE": 1,
-        "NE": 1
+        "NW": 1
       },
       "cipherConfig": {
         "pinLength": 0
       },
       "cipherDialogues": ["A Security Gateway. Every attempt burns one Proxy.", "Green: right number, right place. Yellow: right number, wrong place.", "Gray: not in the code. That key goes dark."],
-      "dialogues": ["New tool: the U-Turn pad. It sends the packet straight back."],
       "reset": {
         "epoch": 1,
         "action": "reset_rewards"
-      }
+      },
+      "boardVersion": 2
     },
     {
       "id": 1610,
@@ -524,6 +546,92 @@
         "action": "reset_rewards"
       },
       "cipherGate": false
+    },
+    {
+      "id": 1611,
+      "title": "TARGET: UPLINK // FIRST PING",
+      "speed": 120,
+      "cipherGate": false,
+      "baseRewards": {
+        "xp": 50,
+        "dc": 25,
+        "qc": 0
+      },
+      "timeLimit": 1200,
+      "boardWidth": 5,
+      "boardHeight": 5,
+      "planningPhaseTimer": 0,
+      "map": [
+        ["0", "0", "E", "0", "0"],
+        ["0", "0", "0", "0", "0"],
+        ["0", "0", "0", "0", "0"],
+        ["0", "0", "0", "0", "0"],
+        ["0", "0", "SU", "0", "0"]
+      ],
+      "inventory": {},
+      "packetDelays": [0],
+      "lockThrottle": true,
+      "dialogues": ["Uplink established. Low-level access only.", "Your goal is simple: route the packet to the green node."],
+      "tutorial": {
+        "skipGraceMs": 2500,
+        "steps": [
+          {
+            "type": "tap_node",
+            "targetX": 2,
+            "targetY": 4,
+            "text": "Tap the start node to launch the packet."
+          }
+        ]
+      },
+      "moments": {
+        "victory": ["Clean signal. Let's try the next one."]
+      },
+      "hud": {
+        "hide": ["gear", "hub"]
+      }
+    },
+    {
+      "id": 1612,
+      "title": "TARGET: RELAY // DEFLECTION",
+      "speed": 120,
+      "cipherGate": false,
+      "baseRewards": {
+        "xp": 75,
+        "dc": 35,
+        "qc": 0
+      },
+      "timeLimit": 1200,
+      "boardWidth": 5,
+      "boardHeight": 5,
+      "planningPhaseTimer": 0,
+      "map": [
+        ["0", "0", "0", "0", "E"],
+        ["0", "0", "0", "0", "0"],
+        ["PSE", "0", "0", "0", "PNW"],
+        ["0", "0", "0", "0", "0"],
+        ["SU", "0", "0", "0", "0"]
+      ],
+      "inventory": {},
+      "packetDelays": [0],
+      "lockThrottle": true,
+      "dialogues": ["The exit isn't straight ahead this time.", "Deflectors bend the packet's path by 90 degrees."],
+      "tutorial": {
+        "skipGraceMs": 2500,
+        "steps": [
+          {
+            "type": "tap_node",
+            "targetX": 0,
+            "targetY": 4,
+            "text": "Tap the start node and watch the deflectors turn it."
+          }
+        ]
+      },
+      "moments": {
+        "victory": ["See how deflectors guide the packet? Next node, you place them."]
+      },
+      "hud": {
+        "hide": ["gear", "hub"]
+      }
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "Q",
-  "version": 20,
+  "version": 21,
   "levels": [
     {
       "id": 1601,
@@ -559,6 +559,92 @@
         "action": "reset_rewards"
       },
       "cipherGate": false
+    },
+    {
+      "id": 1611,
+      "title": "TARGET: UPLINK // FIRST PING",
+      "speed": 120,
+      "cipherGate": false,
+      "baseRewards": {
+        "xp": 50,
+        "dc": 25,
+        "qc": 0
+      },
+      "timeLimit": 1200,
+      "boardWidth": 5,
+      "boardHeight": 5,
+      "planningPhaseTimer": 0,
+      "map": [
+        ["0", "0", "E", "0", "0"],
+        ["0", "0", "0", "0", "0"],
+        ["0", "0", "0", "0", "0"],
+        ["0", "0", "0", "0", "0"],
+        ["0", "0", "SU", "0", "0"]
+      ],
+      "inventory": {},
+      "packetDelays": [0],
+      "lockThrottle": true,
+      "dialogues": ["Uplink established. Low-level access only.", "Your goal is simple: route the packet to the green node."],
+      "tutorial": {
+        "skipGraceMs": 2500,
+        "steps": [
+          {
+            "type": "tap_node",
+            "targetX": 2,
+            "targetY": 4,
+            "text": "Tap the start node to launch the packet."
+          }
+        ]
+      },
+      "moments": {
+        "victory": ["Clean signal. Let's try the next one."]
+      },
+      "hud": {
+        "hide": ["gear", "hub"]
+      }
+    },
+    {
+      "id": 1612,
+      "title": "TARGET: RELAY // DEFLECTION",
+      "speed": 120,
+      "cipherGate": false,
+      "baseRewards": {
+        "xp": 75,
+        "dc": 35,
+        "qc": 0
+      },
+      "timeLimit": 1200,
+      "boardWidth": 5,
+      "boardHeight": 5,
+      "planningPhaseTimer": 0,
+      "map": [
+        ["0", "0", "0", "0", "E"],
+        ["0", "0", "0", "0", "0"],
+        ["PSE", "0", "0", "0", "PNW"],
+        ["0", "0", "0", "0", "0"],
+        ["SU", "0", "0", "0", "0"]
+      ],
+      "inventory": {},
+      "packetDelays": [0],
+      "lockThrottle": true,
+      "dialogues": ["The exit isn't straight ahead this time.", "Deflectors bend the packet's path by 90 degrees."],
+      "tutorial": {
+        "skipGraceMs": 2500,
+        "steps": [
+          {
+            "type": "tap_node",
+            "targetX": 0,
+            "targetY": 4,
+            "text": "Tap the start node and watch the deflectors turn it."
+          }
+        ]
+      },
+      "moments": {
+        "victory": ["See how deflectors guide the packet? Next node, you place them."]
+      },
+      "hud": {
+        "hide": ["gear", "hub"]
+      }
     }
   ]
 }
