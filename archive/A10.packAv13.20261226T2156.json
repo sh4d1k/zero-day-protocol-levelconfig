@@ -1,0 +1,31 @@
+{
+  "id": 10,
+  "title": "TARGET: CORE SERVER // THE GAUNTLET",
+  "speed": 120,
+  "baseRewards": {
+    "xp": 400,
+    "dc": 200,
+    "qc": 0
+  },
+  "timeLimit": 40,
+  "boardWidth": 6,
+  "boardHeight": 6,
+  "planningPhaseTimer": 15000,
+  "initiateCountdown": 5000,
+  "packetDelays": [1000, 1000, 1000, 1000, 1000],
+  "map": [
+    ["W", "W", "W", "W", "W", "W"],
+    ["W", "0", "0", "0", "0", "E"],
+    ["W", "0", "W", "W", "W", "W"],
+    ["W", "0", "0", "0", "0", "W"],
+    ["W", "W", "W", "W", "0", "W"],
+    ["SR", "0", "0", "0", "0", "W"]
+  ],
+  "inventory": {
+    "NW": 2,
+    "SE": 2,
+    "NE": 1,
+    "SW": 1
+  },
+  "dialogues": ["The Core Server. The heart of the machine.", "Everything you've learned comes down to this.", "Inject the payload. End this."]
+}

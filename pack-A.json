@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "A",
-  "version": 13,
+  "version": 14,
   "levels": [
     {
       "id": 1,
@@ -32,7 +32,7 @@
       },
       "packetDelays": [0],
       "lockThrottle": true,
-      "dialogues": ["Uplink established. Low-level access only.", "Route the packet to the green node."],
+      "dialogues": ["No deflectors on this grid — the board's empty.", "Good thing we brought our own. Let's place them and build the route."],
       "tutorial": {
         "skipGraceMs": 2500,
         "steps": [
@@ -590,70 +590,99 @@
     },
     {
       "id": 9,
-      "title": "TARGET: AUX NODE // U-TURN TEST",
+      "title": "TARGET: UPLINK // FIRST PING",
       "speed": 120,
+      "cipherGate": false,
       "baseRewards": {
-        "xp": 300,
-        "dc": 150,
+        "xp": 50,
+        "dc": 25,
         "qc": 0
       },
-      "timeLimit": 40,
-      "boardWidth": 4,
-      "boardHeight": 3,
-      "planningPhaseTimer": 5000,
-      "initiateCountdown": 3000,
-      "packetDelays": [0, 1500, 1500],
+      "timeLimit": 1200,
+      "boardWidth": 5,
+      "boardHeight": 5,
+      "planningPhaseTimer": 0,
       "map": [
-        ["0", "0", "0", "E"],
-        ["0", "0", "0", "0"],
-        ["SR", "0", "0", "UT"]
+        ["0", "0", "E", "0", "0"],
+        ["0", "0", "0", "0", "0"],
+        ["0", "0", "0", "0", "0"],
+        ["0", "0", "0", "0", "0"],
+        ["0", "0", "SU", "0", "0"]
       ],
-      "inventory": {
-        "SE": 1,
-        "NE": 1
+      "inventory": {},
+      "packetDelays": [0],
+      "lockThrottle": true,
+      "dialogues": ["Uplink established. Low-level access only.", "Your goal is simple: route the packet to the green node."],
+      "tutorial": {
+        "skipGraceMs": 2500,
+        "steps": [
+          {
+            "type": "tap_node",
+            "targetX": 2,
+            "targetY": 4,
+            "text": "Tap the start node to launch the packet."
+          }
+        ]
       },
-      "cipherConfig": {
-        "pinLength": 1,
-        "allowDuplicates": [3, 50, 45, 5],
-        "autoDisableDeadNodes": [0, 0, 0, 0],
-        "autoLockMatches": [0, 0, 0, 0],
-        "scrambleKeypad": [3, 50, 45, 5],
-        "hiddenHistory": [0, 0, 0, 0],
-        "obfuscateFeedback": [0, 0, 0, 0]
+      "moments": {
+        "victory": ["Clean signal. Let's try the next one."]
       },
-      "cipherDialogues": ["This node is more resilient. The keypad is scrambling after every attempt.", "And they've enabled duplicate codes. '8-8-2-1' is now a possibility.", "Stay focused. We can't afford to lose the connection now."],
-      "dialogues": ["I've scavenged some experimental hardware: The U-Turn Bounce Pad (🔄).", "It reflects the payload 180 degrees. It's perfect for when you're backed into a corner.", "Try it out on this AUX node."]
+      "hud": {
+        "hide": ["gear", "hub"]
+      },
+      "reset": {
+        "epoch": 1,
+        "action": "reset_rewards"
+      },
+      "boardVersion": 2
     },
     {
       "id": 10,
-      "title": "TARGET: CORE SERVER // THE GAUNTLET",
+      "title": "TARGET: RELAY // DEFLECTION",
       "speed": 120,
+      "cipherGate": false,
       "baseRewards": {
-        "xp": 400,
-        "dc": 200,
+        "xp": 75,
+        "dc": 35,
         "qc": 0
       },
-      "timeLimit": 40,
-      "boardWidth": 6,
-      "boardHeight": 6,
-      "planningPhaseTimer": 15000,
-      "initiateCountdown": 5000,
-      "packetDelays": [1000, 1000, 1000, 1000, 1000],
+      "timeLimit": 1200,
+      "boardWidth": 5,
+      "boardHeight": 5,
+      "planningPhaseTimer": 0,
       "map": [
-        ["W", "W", "W", "W", "W", "W"],
-        ["W", "0", "0", "0", "0", "E"],
-        ["W", "0", "W", "W", "W", "W"],
-        ["W", "0", "0", "0", "0", "W"],
-        ["W", "W", "W", "W", "0", "W"],
-        ["SR", "0", "0", "0", "0", "W"]
+        ["0", "0", "0", "0", "E"],
+        ["0", "0", "0", "0", "0"],
+        ["PSE", "0", "0", "0", "PNW"],
+        ["0", "0", "0", "0", "0"],
+        ["SU", "0", "0", "0", "0"]
       ],
-      "inventory": {
-        "NW": 2,
-        "SE": 2,
-        "NE": 1,
-        "SW": 1
+      "inventory": {},
+      "packetDelays": [0],
+      "lockThrottle": true,
+      "dialogues": ["The exit isn't straight ahead this time.", "Deflectors bend the packet's path by 90 degrees."],
+      "tutorial": {
+        "skipGraceMs": 2500,
+        "steps": [
+          {
+            "type": "tap_node",
+            "targetX": 0,
+            "targetY": 4,
+            "text": "Tap the start node and watch the deflectors turn it."
+          }
+        ]
       },
-      "dialogues": ["The Core Server. The heart of the machine.", "Everything you've learned comes down to this.", "Inject the payload. End this."]
+      "moments": {
+        "victory": ["Nice. Those deflectors did the work for us."]
+      },
+      "hud": {
+        "hide": ["gear", "hub"]
+      },
+      "reset": {
+        "epoch": 1,
+        "action": "reset_rewards"
+      },
+      "boardVersion": 2
     },
     {
       "id": 11,

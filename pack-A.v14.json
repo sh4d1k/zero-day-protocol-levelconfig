@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "pack": "A",
-  "version": 10,
+  "version": 14,
   "levels": [
     {
       "id": 1,
@@ -32,7 +32,7 @@
       },
       "packetDelays": [0],
       "lockThrottle": true,
-      "dialogues": ["Uplink established. Low-level access only.", "Route the packet to the green node."],
+      "dialogues": ["No deflectors on this grid — the board's empty.", "Good thing we brought our own. Let's place them and build the route."],
       "tutorial": {
         "skipGraceMs": 2500,
         "steps": [
@@ -144,7 +144,7 @@
         "victory": ["You were made for this."]
       },
       "reset": {
-        "epoch": 3,
+        "epoch": 4,
         "action": "reset_rewards"
       },
       "boardVersion": 2
@@ -228,7 +228,7 @@
         "victory": ["Close call, partner.", "Gear on the wrong side? Move it in SETTINGS."]
       },
       "reset": {
-        "epoch": 4,
+        "epoch": 5,
         "action": "reset_rewards"
       }
     },
@@ -299,116 +299,12 @@
       },
       "boardVersion": 2,
       "reset": {
-        "epoch": 3,
+        "epoch": 4,
         "action": "reset_rewards"
       }
     },
     {
-      "id": 5,
-      "title": "TARGET: MAINFRAME // RECYCLE",
-      "speed": 120,
-      "cipherGate": false,
-      "baseRewards": {
-        "xp": 200,
-        "dc": 100,
-        "qc": 0
-      },
-      "timeLimit": 40,
-      "boardWidth": 5,
-      "boardHeight": 5,
-      "planningPhaseTimer": 5000,
-      "initiateCountdown": 3000,
-      "packetDelays": [0, 1500, 1500],
-      "map": [
-        ["W", "0", "0", "0", "E"],
-        ["W", "0", "W", "W", "W"],
-        ["W", "0", "W", "W", "0"],
-        ["0", "0", "0", "0", "0"],
-        ["SU", "W", "W", "W", "W"]
-      ],
-      "inventory": {
-        "SE": 1,
-        "NW": 1
-      },
-      "dialogues": ["Resources are low. We only have two deflectors for this entire sector.", "You'll need to 'hot-swap' your hardware. Once a packet passes a deflector, it's no longer needed there.", "Hold the Overclock Gear down to slow time, then tap a placed deflector to pull it back into your inventory.", "Recycle your tools to reach the server. Efficiency is the only way through."]
-    },
-    {
-      "id": 8,
-      "title": "TARGET: DATA VAULT // DEEP DIVE",
-      "speed": 120,
-      "baseRewards": {
-        "xp": 250,
-        "dc": 125,
-        "qc": 0
-      },
-      "timeLimit": 40,
-      "boardWidth": 4,
-      "boardHeight": 4,
-      "planningPhaseTimer": 10000,
-      "initiateCountdown": 3000,
-      "packetDelays": [0, 2000, 2000, 2000],
-      "map": [
-        ["0", "0", "0", "E"],
-        ["0", "W", "W", "W"],
-        ["0", "0", "0", "0"],
-        ["SR", "0", "W", "W"]
-      ],
-      "inventory": {
-        "NW": 1,
-        "SW": 1,
-        "NE": 1,
-        "SE": 1
-      },
-      "cipherConfig": {
-        "pinLength": 0,
-        "allowDuplicates": [0, 0, 0, 0],
-        "autoDisableDeadNodes": [1, 0, 0, 100],
-        "autoLockMatches": [0, 0, 0, 0],
-        "scrambleKeypad": [0, 0, 0, 0],
-        "hiddenHistory": [0, 0, 0, 0],
-        "obfuscateFeedback": [0, 0, 0, 0]
-      },
-      "cipherDialogues": ["Wait. The Data Vault is protected by a Security Gateway.", "I've tapped into their proxy network, but every attempt burns one of our Proxies.", "Green: Correct number, correct position.", "Yellow: Correct number, wrong position.", "Red/Dark Gray: Dead signal. This number is not in the sequence.", "Crack the code to bypass the lock. Don't waste our connection."],
-      "dialogues": ["We're approaching the Data Vault's inner sanctum.", "The grid is larger, and the firewall patterns are tighter. No more hand-holding.", "Trust your instincts. Get that data."]
-    },
-    {
-      "id": 9,
-      "title": "TARGET: AUX NODE // U-TURN TEST",
-      "speed": 120,
-      "baseRewards": {
-        "xp": 300,
-        "dc": 150,
-        "qc": 0
-      },
-      "timeLimit": 40,
-      "boardWidth": 4,
-      "boardHeight": 3,
-      "planningPhaseTimer": 5000,
-      "initiateCountdown": 3000,
-      "packetDelays": [0, 1500, 1500],
-      "map": [
-        ["0", "0", "0", "E"],
-        ["0", "0", "0", "0"],
-        ["SR", "0", "0", "UT"]
-      ],
-      "inventory": {
-        "SE": 1,
-        "NE": 1
-      },
-      "cipherConfig": {
-        "pinLength": 1,
-        "allowDuplicates": [3, 50, 45, 5],
-        "autoDisableDeadNodes": [0, 0, 0, 0],
-        "autoLockMatches": [0, 0, 0, 0],
-        "scrambleKeypad": [3, 50, 45, 5],
-        "hiddenHistory": [0, 0, 0, 0],
-        "obfuscateFeedback": [0, 0, 0, 0]
-      },
-      "cipherDialogues": ["This node is more resilient. The keypad is scrambling after every attempt.", "And they've enabled duplicate codes. '8-8-2-1' is now a possibility.", "Stay focused. We can't afford to lose the connection now."],
-      "dialogues": ["I've scavenged some experimental hardware: The U-Turn Bounce Pad (🔄).", "It reflects the payload 180 degrees. It's perfect for when you're backed into a corner.", "Try it out on this AUX node."]
-    },
-    {
-      "id": 10,
+      "id": 4,
       "title": "TARGET: CORE SERVER // THE GAUNTLET",
       "speed": 120,
       "baseRewards": {
@@ -436,7 +332,306 @@
         "NE": 1,
         "SW": 1
       },
-      "dialogues": ["The Core Server. The heart of the machine.", "Everything you've learned comes down to this.", "Inject the payload. End this."]
+      "dialogues": [],
+      "cipherGate": false,
+      "reset": {
+        "epoch": 1,
+        "action": "reset_rewards"
+      }
+    },
+    {
+      "id": 5,
+      "title": "TARGET: RELAY // INCIDENT LOG",
+      "speed": 120,
+      "cipherGate": false,
+      "baseRewards": {
+        "xp": 175,
+        "dc": 85,
+        "qc": 0
+      },
+      "timeLimit": 40,
+      "boardWidth": 5,
+      "boardHeight": 5,
+      "initiateCountdown": 3000,
+      "planningPhaseTimer": 0,
+      "map": [
+        ["PSE", "0", "0", "0", "E"],
+        ["0", "0", "0", "0", "0"],
+        ["B", "0", "B", "0", "B"],
+        ["0", "0", "0", "0", "0"],
+        ["SU", "0", "0", "B", "0"]
+      ],
+      "inventory": {
+        "SW": 1,
+        "NE": 1,
+        "NW": 1
+      },
+      "packetDelays": [0, 0],
+      "dialogues": [],
+      "tutorial": {
+        "steps": [
+          {
+            "type": "select",
+            "tile": "SW",
+            "ghost": "tap",
+            "before": [
+              {
+                "say": "Yellow cells are energy caches. Collect all 4."
+              },
+              {
+                "guide": {
+                  "url": "https://mtxgames.lk/guides/tiles/energy_block/page_1.html",
+                  "title": "FIELD MANUAL // ENERGY CACHE",
+                  "subtitle": "SYSTEM DIRECTIVE // DOUBLE-EDGED PROTOCOL",
+                  "fallbackText": "Energy caches are a double-edged sword: route the payload through them to strengthen the uplink, leave them behind and the system punishes you.",
+                  "pages": [1]
+                }
+              }
+            ],
+            "text": "Follow the ghost."
+          },
+          {
+            "type": "place",
+            "tile": "SW",
+            "targetX": 2,
+            "targetY": 0,
+            "ghost": "tap",
+            "text": "Follow the ghost."
+          },
+          {
+            "type": "place",
+            "tile": "NE",
+            "targetX": 2,
+            "targetY": 4,
+            "ghost": "tap",
+            "text": "Follow the ghost."
+          },
+          {
+            "type": "place",
+            "tile": "NW",
+            "targetX": 4,
+            "targetY": 4,
+            "ghost": "tap",
+            "text": "Follow the ghost."
+          },
+          {
+            "type": "tap_node",
+            "targetX": 0,
+            "targetY": 4,
+            "text": "Follow the ghost."
+          },
+          {
+            "type": "recall",
+            "targetX": 2,
+            "targetY": 0,
+            "text": "Follow the ghost."
+          },
+          {
+            "type": "tap_node",
+            "targetX": 0,
+            "targetY": 4,
+            "text": "Follow the ghost."
+          }
+        ]
+      },
+      "boardVersion": 2,
+      "reset": {
+        "epoch": 1,
+        "action": "reset_rewards"
+      }
+    },
+    {
+      "id": 6,
+      "title": "TARGET: MAINFRAME // RECYCLE",
+      "speed": 120,
+      "cipherGate": false,
+      "baseRewards": {
+        "xp": 200,
+        "dc": 100,
+        "qc": 0
+      },
+      "timeLimit": 40,
+      "boardWidth": 5,
+      "boardHeight": 5,
+      "planningPhaseTimer": 5000,
+      "initiateCountdown": 3000,
+      "packetDelays": [0, 1500, 1500],
+      "map": [
+        ["W", "0", "0", "0", "E"],
+        ["W", "0", "W", "W", "W"],
+        ["W", "0", "W", "W", "0"],
+        ["0", "0", "0", "0", "0"],
+        ["SU", "W", "W", "W", "W"]
+      ],
+      "inventory": {
+        "SE": 1,
+        "NW": 1
+      },
+      "dialogues": ["Two deflectors. Three corners.", "Placed tiles can be moved mid-run."],
+      "reset": {
+        "epoch": 1,
+        "action": "reset_rewards"
+      }
+    },
+    {
+      "id": 7,
+      "title": "CORRIDOR // TRACE BURST",
+      "speed": 100,
+      "baseRewards": {
+        "xp": 300,
+        "dc": 150,
+        "qc": 0
+      },
+      "timeLimit": 20,
+      "boardWidth": 9,
+      "boardHeight": 6,
+      "planningPhaseTimer": 10000,
+      "initiateCountdown": 3000,
+      "packetDelays": [0, 0, 0, 0, 0],
+      "map": [
+        ["SR", "0", "0", "0", "EMP", "0", "0", "0", "PSW"],
+        ["PSE", "0", "0", "0", "0", "0", "0", "0", "0"],
+        ["PNE", "0", "0", "0", "0", "0", "0", "0", "PSW"],
+        ["PSE", "0", "0", "0", "0", "0", "0", "0", "0"],
+        ["0", "0", "PSE", "0", "PSW", "0", "PSE", "0", "PSW"],
+        ["PNE", "0", "PNW", "0", "PNE", "0", "0", "0", "E"]
+      ],
+      "inventory": {
+        "NW": 1
+      },
+      "cipherConfig": {
+        "pinLength": 0
+      },
+      "cipherDialogues": ["A Security Gateway. Every attempt burns one Proxy.", "Green: right number, right place. Yellow: right number, wrong place.", "Gray: not in the code. That key goes dark."],
+      "reset": {
+        "epoch": 1,
+        "action": "reset_rewards"
+      }
+    },
+    {
+      "id": 8,
+      "title": "TARGET: AUX NODE // U-TURN TEST",
+      "speed": 120,
+      "baseRewards": {
+        "xp": 100,
+        "dc": 50,
+        "qc": 0
+      },
+      "timeLimit": 40,
+      "boardWidth": 4,
+      "boardHeight": 3,
+      "planningPhaseTimer": 5000,
+      "initiateCountdown": 3000,
+      "packetDelays": [0, 1500, 1500],
+      "map": [
+        ["0", "0", "0", "E"],
+        ["0", "0", "0", "0"],
+        ["SR", "0", "0", "UT"]
+      ],
+      "inventory": {
+        "SE": 1,
+        "NE": 1
+      },
+      "cipherConfig": {
+        "pinLength": 0
+      },
+      "cipherGate": false,
+      "dialogues": ["New tool: the U-Turn pad. It sends the packet straight back."],
+      "boardVersion": 2,
+      "reset": {
+        "epoch": 1,
+        "action": "reset_rewards"
+      }
+    },
+    {
+      "id": 9,
+      "title": "TARGET: UPLINK // FIRST PING",
+      "speed": 120,
+      "cipherGate": false,
+      "baseRewards": {
+        "xp": 50,
+        "dc": 25,
+        "qc": 0
+      },
+      "timeLimit": 1200,
+      "boardWidth": 5,
+      "boardHeight": 5,
+      "planningPhaseTimer": 0,
+      "map": [
+        ["0", "0", "E", "0", "0"],
+        ["0", "0", "0", "0", "0"],
+        ["0", "0", "0", "0", "0"],
+        ["0", "0", "0", "0", "0"],
+        ["0", "0", "SU", "0", "0"]
+      ],
+      "inventory": {},
+      "packetDelays": [0],
+      "lockThrottle": true,
+      "dialogues": ["Uplink established. Low-level access only.", "Your goal is simple: route the packet to the green node."],
+      "tutorial": {
+        "skipGraceMs": 2500,
+        "steps": [
+          {
+            "type": "tap_node",
+            "targetX": 2,
+            "targetY": 4,
+            "text": "Tap the start node to launch the packet."
+          }
+        ]
+      },
+      "moments": {
+        "victory": ["Clean signal. Let's try the next one."]
+      },
+      "reset": {
+        "epoch": 1,
+        "action": "reset_rewards"
+      },
+      "boardVersion": 2
+    },
+    {
+      "id": 10,
+      "title": "TARGET: RELAY // DEFLECTION",
+      "speed": 120,
+      "cipherGate": false,
+      "baseRewards": {
+        "xp": 75,
+        "dc": 35,
+        "qc": 0
+      },
+      "timeLimit": 1200,
+      "boardWidth": 5,
+      "boardHeight": 5,
+      "planningPhaseTimer": 0,
+      "map": [
+        ["0", "0", "0", "0", "E"],
+        ["0", "0", "0", "0", "0"],
+        ["PSE", "0", "0", "0", "PNW"],
+        ["0", "0", "0", "0", "0"],
+        ["SU", "0", "0", "0", "0"]
+      ],
+      "inventory": {},
+      "packetDelays": [0],
+      "lockThrottle": true,
+      "dialogues": ["The exit isn't straight ahead this time.", "Deflectors bend the packet's path by 90 degrees."],
+      "tutorial": {
+        "skipGraceMs": 2500,
+        "steps": [
+          {
+            "type": "tap_node",
+            "targetX": 0,
+            "targetY": 4,
+            "text": "Tap the start node and watch the deflectors turn it."
+          }
+        ]
+      },
+      "moments": {
+        "victory": ["Nice. Those deflectors did the work for us."]
+      },
+      "reset": {
+        "epoch": 1,
+        "action": "reset_rewards"
+      },
+      "boardVersion": 2
     },
     {
       "id": 11,
