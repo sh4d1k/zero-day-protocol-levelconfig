@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "pack": "A",
-  "version": 15,
+  "version": 16,
   "levels": [
     {
       "id": 1,
-      "title": "TARGET: LOCALHOST // TRAINING",
+      "title": "LOCALHOST // TRAINING",
       "speed": 120,
       "cipherGate": false,
       "baseRewards": {
@@ -154,7 +154,7 @@
     },
     {
       "id": 2,
-      "title": "TARGET: GATEWAY // OVERCLOCK",
+      "title": "GATEWAY // OVERCLOCK",
       "speed": 80,
       "cipherGate": false,
       "baseRewards": {
@@ -243,7 +243,7 @@
     },
     {
       "id": 3,
-      "title": "TARGET: RELAY // INCIDENT LOG",
+      "title": "RELAY // INCIDENT LOG",
       "speed": 120,
       "baseRewards": {
         "xp": 250,
@@ -325,7 +325,7 @@
     },
     {
       "id": 4,
-      "title": "TARGET: CORE SERVER // THE GAUNTLET",
+      "title": "CORE SERVER // THE GAUNTLET",
       "speed": 120,
       "baseRewards": {
         "xp": 400,
@@ -361,7 +361,7 @@
     },
     {
       "id": 5,
-      "title": "TARGET: DATA VAULT // DEEP DIVE",
+      "title": "DATA VAULT // DEEP DIVE",
       "speed": 120,
       "cipherGate": false,
       "baseRewards": {
@@ -468,7 +468,7 @@
     },
     {
       "id": 6,
-      "title": "TARGET: MAINFRAME // RECYCLE",
+      "title": "MAINFRAME // RECYCLE",
       "speed": 120,
       "cipherGate": false,
       "baseRewards": {
@@ -555,7 +555,7 @@
     },
     {
       "id": 8,
-      "title": "TARGET: AUX NODE // U-TURN TEST",
+      "title": "AUX NODE // U-TURN TEST",
       "speed": 120,
       "baseRewards": {
         "xp": 100,
@@ -590,7 +590,7 @@
     },
     {
       "id": 9,
-      "title": "TARGET: UPLINK // FIRST PING",
+      "title": "UPLINK // FIRST PING",
       "speed": 120,
       "cipherGate": false,
       "baseRewards": {
@@ -638,7 +638,7 @@
     },
     {
       "id": 10,
-      "title": "TARGET: RELAY // DEFLECTION",
+      "title": "RELAY // DEFLECTION",
       "speed": 120,
       "cipherGate": false,
       "baseRewards": {
@@ -687,7 +687,7 @@
     {
       "id": 11,
       "speed": 120,
-      "title": "TARGET: MAINFRAME // PURE LOGIC",
+      "title": "MAINFRAME // PURE LOGIC",
       "baseRewards": {
         "xp": 500,
         "dc": 250,
@@ -730,7 +730,7 @@
     {
       "id": 12,
       "speed": 120,
-      "title": "TARGET: LOGIC GATE // THE FLIP-FLOP",
+      "title": "LOGIC GATE // THE FLIP-FLOP",
       "baseRewards": {
         "xp": 600,
         "dc": 300,
@@ -771,7 +771,7 @@
     {
       "id": 13,
       "speed": 120,
-      "title": "TARGET: DATA BUS // THE SHIFT REGISTER",
+      "title": "DATA BUS // THE SHIFT REGISTER",
       "baseRewards": {
         "xp": 700,
         "dc": 350,
@@ -800,7 +800,7 @@
     {
       "id": 14,
       "speed": 120,
-      "title": "TARGET: SWITCH FABRIC // THE CROSSBAR",
+      "title": "SWITCH FABRIC // THE CROSSBAR",
       "baseRewards": {
         "xp": 800,
         "dc": 400,
@@ -835,7 +835,7 @@
     {
       "id": 15,
       "speed": 120,
-      "title": "TARGET: SEQUENCER // THE BISTABLE",
+      "title": "SEQUENCER // THE BISTABLE",
       "baseRewards": {
         "xp": 900,
         "dc": 450,
@@ -865,7 +865,7 @@
     {
       "id": 16,
       "speed": 120,
-      "title": "TARGET: WAVELENGTH GATE // THE SPECTRUM LOCK",
+      "title": "WAVELENGTH GATE // THE SPECTRUM LOCK",
       "baseRewards": {
         "xp": 1000,
         "dc": 500,
@@ -901,7 +901,7 @@
     {
       "id": 17,
       "speed": 120,
-      "title": "TARGET: DARKNET RELAY // GHOST PROTOCOL",
+      "title": "DARKNET RELAY // GHOST PROTOCOL",
       "baseRewards": {
         "xp": 1100,
         "dc": 550,
@@ -935,7 +935,7 @@
     {
       "id": 18,
       "speed": 120,
-      "title": "TARGET: CIPHER VAULT // ASYMMETRIC HANDSHAKE",
+      "title": "CIPHER VAULT // ASYMMETRIC HANDSHAKE",
       "baseRewards": {
         "xp": 1200,
         "dc": 600,
@@ -971,7 +971,7 @@
     {
       "id": 19,
       "speed": 120,
-      "title": "TARGET: SUBSPACE TUNNEL // EVENT HORIZON",
+      "title": "SUBSPACE TUNNEL // EVENT HORIZON",
       "baseRewards": {
         "xp": 1300,
         "dc": 650,
@@ -1023,7 +1023,7 @@
     {
       "id": 20,
       "speed": 120,
-      "title": "TARGET: LOAD BALANCER // FORK IN THE WIRE",
+      "title": "LOAD BALANCER // FORK IN THE WIRE",
       "baseRewards": {
         "xp": 1400,
         "dc": 700,
@@ -1060,7 +1060,7 @@
     {
       "id": 21,
       "speed": 120,
-      "title": "TARGET: MEMORY BUS // BUFFER QUEUE",
+      "title": "MEMORY BUS // BUFFER QUEUE",
       "baseRewards": {
         "xp": 1600,
         "dc": 800,
@@ -1103,7 +1103,7 @@
     {
       "id": 22,
       "speed": 120,
-      "title": "TARGET: MEMORY BUS // SHIFT RELAY",
+      "title": "MEMORY BUS // SHIFT RELAY",
       "baseRewards": {
         "xp": 1800,
         "dc": 900,
@@ -1158,7 +1158,7 @@
     {
       "id": 23,
       "speed": 120,
-      "title": "TARGET: DEAD SECTOR // THE MINEFIELD",
+      "title": "DEAD SECTOR // THE MINEFIELD",
       "baseRewards": {
         "xp": 2000,
         "dc": 1000,
@@ -1195,7 +1195,7 @@
     {
       "id": 24,
       "speed": 120,
-      "title": "TARGET: PATROL GRID // THE SENTRY",
+      "title": "PATROL GRID // THE SENTRY",
       "baseRewards": {
         "xp": 2200,
         "dc": 1100,
@@ -1243,7 +1243,7 @@
     {
       "id": 25,
       "speed": 120,
-      "title": "TARGET: BLACK SITE // DEMOLITION",
+      "title": "BLACK SITE // DEMOLITION",
       "baseRewards": {
         "xp": 2400,
         "dc": 1200,
@@ -1294,7 +1294,7 @@
     {
       "id": 26,
       "speed": 120,
-      "title": "TARGET: DEAD ZONE // THE SUPPRESSOR",
+      "title": "DEAD ZONE // THE SUPPRESSOR",
       "baseRewards": {
         "xp": 2600,
         "dc": 1300,
@@ -1357,7 +1357,7 @@
     {
       "id": 27,
       "speed": 120,
-      "title": "TARGET: THE GAUNTLET // EVERYTHING AT ONCE",
+      "title": "THE GAUNTLET // EVERYTHING AT ONCE",
       "baseRewards": {
         "xp": 2800,
         "dc": 1400,
@@ -1442,7 +1442,7 @@
     {
       "id": 28,
       "speed": 120,
-      "title": "TARGET: CHECKPOINT // DEAD MAN'S SWITCH",
+      "title": "CHECKPOINT // DEAD MAN'S SWITCH",
       "baseRewards": {
         "xp": 3000,
         "dc": 1500,
@@ -1487,7 +1487,7 @@
     {
       "id": 29,
       "speed": 120,
-      "title": "TARGET: KEY ESCROW // DEAD DROP",
+      "title": "KEY ESCROW // DEAD DROP",
       "baseRewards": {
         "xp": 3200,
         "dc": 1600,
@@ -1530,7 +1530,7 @@
     {
       "id": 30,
       "speed": 120,
-      "title": "TARGET: RELAY PICKET // IT TAKES THE TUNNEL",
+      "title": "RELAY PICKET // IT TAKES THE TUNNEL",
       "baseRewards": {
         "xp": 3400,
         "dc": 1700,
@@ -1596,7 +1596,7 @@
     {
       "id": 31,
       "speed": 120,
-      "title": "TARGET: THE VAULT // KILL THE POWER",
+      "title": "THE VAULT // KILL THE POWER",
       "baseRewards": {
         "xp": 4200,
         "dc": 2100,
@@ -1718,7 +1718,7 @@
     {
       "id": 32,
       "speed": 120,
-      "title": "TARGET: PRISM NODE // FULL SPECTRUM",
+      "title": "PRISM NODE // FULL SPECTRUM",
       "baseRewards": {
         "xp": 4400,
         "dc": 2200,

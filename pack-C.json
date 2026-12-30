@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "pack": "C",
-  "version": 2,
+  "version": 3,
   "levels": [
     {
       "id": 201,
-      "title": "TARGET: PROPEDIEM GATE // DEMO",
+      "title": "PROPEDIEM GATE // DEMO",
       "baseRewards": {
         "xp": 200,
         "dc": 100,

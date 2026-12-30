@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "pack": "B",
-  "version": 2,
+  "version": 3,
   "levels": [
     {
       "id": 101,
-      "title": "TARGET: NEXUS RELAY // DEMO",
+      "title": "NEXUS RELAY // DEMO",
       "baseRewards": {
         "xp": 200,
         "dc": 100,
